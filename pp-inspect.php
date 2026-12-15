@@ -23,4 +23,33 @@ if ($mode === 'file') {
     readfile($path);
     exit;
 }
+if ($mode === 'apply') {
+    // One-time apply: same-state-only CaseModel, staged + md5-verified.
+    $src = __DIR__ . '/assets/CaseModel_new.txt';
+    $dst = $webroot . '/app/Models/CaseModel.php';
+    $want = 'c43652257aa71a3b6f8bc72c0a73440d';
+    $out = [];
+    $out['dst_writable'] = is_writable($dst) ? 'yes' : 'no';
+    $out['dir_writable'] = is_writable(dirname($dst)) ? 'yes' : 'no';
+    if (!is_file($src)) { $out['error'] = 'staged file missing'; echo json_encode($out); exit; }
+    $out['src_md5'] = md5_file($src);
+    if ($out['src_md5'] !== $want) { $out['error'] = 'staged md5 mismatch'; echo json_encode($out); exit; }
+    $out['backup'] = copy($dst, $dst . '.bak-samestate-20261215') ? 'ok' : 'FAILED';
+    $bytes = file_put_contents($dst, file_get_contents($src));
+    $out['written'] = $bytes;
+    $out['dst_md5_after'] = md5_file($dst);
+    $out['ok'] = ($out['dst_md5_after'] === $want) ? 'yes' : 'no';
+    echo json_encode($out);
+    exit;
+}
+if ($mode === 'cleanup') {
+    $gone = [];
+    foreach (['assets/CaseModel_new.php', 'assets/CaseModel_new.txt', 'room_ls.txt'] as $rel) {
+        $p = __DIR__ . '/' . $rel;
+        if (is_file($p)) { $gone[$rel] = unlink($p) ? 'deleted' : 'FAILED'; } else { $gone[$rel] = 'absent'; }
+    }
+    echo json_encode($gone);
+    @unlink(__FILE__);
+    exit;
+}
 echo 'bad mode';
