@@ -1,0 +1,1649 @@
+/* ProfiloPolitics 2A Chat Room — front-end fix pack (Oct 27, 2026)
+   Load LAST, after every other stylesheet:
+   <link rel="stylesheet" href="/2nd-amendment-chat/assets/pp-fixes.css">   */
+
+/* ---------- Item 1: never any sideways scroll ---------- */
+html, body { max-width: 100%; overflow-x: hidden; }
+.tac-root video, .tac-root iframe { max-width: 100%; }
+
+/* ---------- Item 2: DESKTOP case-page chat panel ---------- */
+@media (min-width: 769px) {
+  .tac-root .case-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+    gap: 24px; align-items: start; position: relative;
+  }
+  .tac-root .case-layout.chat-closed { grid-template-columns: minmax(0, 1fr); }
+  .tac-root .case-layout > .chat-toggle {
+    position: absolute; top: 0; right: 0; transform: translateY(-110%); z-index: 2;
+  }
+  .tac-root .case-chat { width: auto !important; min-width: 320px; max-width: 100%; position: sticky; top: 16px; }
+  .tac-root .case-reading { min-width: 0; }
+}
+/* chat header: title on its own line, Live + count on one line below */
+.pp-chat .chat-head { flex-wrap: wrap; gap: 6px 12px; }
+.pp-chat .chat-head > div:first-child { flex: 1 1 180px; min-width: 0; }
+.pp-chat .chat-head > div:last-child { white-space: nowrap; flex: 0 0 auto; }
+.pp-chat [data-online-count] { white-space: nowrap; }
+/* composer: input shrinks, Send never clipped */
+.pp-chat .chat-form { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.pp-chat .chat-form [data-chat-input] { flex: 1 1 auto; min-width: 0; width: auto; }
+.pp-chat .chat-form button[type="submit"] { flex: 0 0 auto; white-space: nowrap; }
+/* "Replying to :" with empty name — hide unless actually replying */
+[data-reply-bar][hidden], [data-reply-bar]:not(.pp-has-author) { display: none !important; }
+
+/* ---------- Item 1: PHONE (<=768px) ---------- */
+@media (max-width: 768px) {
+  .tac-root .case-layout { display: block !important; }
+  .tac-root .case-layout > .chat-toggle,
+  [data-chat-reopen], .tac-mobile-chat-fab { display: none !important; }
+  /* hidden until opened */
+  .tac-root .case-chat, .pp-chat-side { display: none !important; }
+  /* open = full screen sheet */
+  .tac-root .case-chat.pp-fix-chat-open, .pp-chat-side.pp-fix-chat-open, .pp-fix-chat-open {
+    display: flex !important; flex-direction: column !important;
+    position: fixed !important; inset: 0 !important;
+    width: 100vw !important; max-width: 100vw !important; min-width: 0 !important;
+    height: 100vh !important; height: 100dvh !important;
+    margin: 0 !important; padding: 0 !important; transform: none !important;
+    z-index: 100000 !important; background: var(--pp-chat-navy, #0d1b2e) !important;
+    overflow: hidden !important;
+  }
+  .pp-fix-chat-open .tac-mobile-chat-close-bar { display: none !important; } /* we add our own bar */
+  .pp-fix-bar {
+    display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto;
+    padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
+    background: #0a1626; color: #fff; font: 700 16px/1.2 Helvetica, Arial, sans-serif;
+  }
+  .pp-fix-close {
+    width: 40px; height: 40px; border: 0; border-radius: 8px;
+    background: #18283e; color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+  }
+  .pp-fix-chat-open [data-chat-dock], .pp-fix-chat-open .chat.pp-chat {
+    display: flex !important; flex-direction: column !important; flex: 1 1 auto !important;
+    min-height: 0 !important; width: 100% !important; max-width: 100% !important;
+    height: auto !important; border-radius: 0 !important; margin: 0 !important;
+  }
+  .pp-fix-chat-open .chat-messages {
+    flex: 1 1 auto !important; min-height: 0 !important; height: auto !important;
+    overflow-y: auto !important; -webkit-overflow-scrolling: touch;
+  }
+  .pp-fix-chat-open .chat-head [data-chat-close],
+  .pp-fix-chat-open .chat-head .pp-chat-title { display: none !important; } /* title already in the top bar */
+  .pp-fix-chat-open .chat-form {
+    flex: 0 0 auto; padding: 10px 12px !important;
+    padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+  .pp-fix-chat-open .chat-form [data-chat-input] { font-size: 16px !important; /* stops iPhone zoom */ }
+  .pp-fix-chat-open [data-access-card] { flex: 0 0 auto; max-height: 55vh; overflow-y: auto; }
+  body.pp-fix-noscroll { overflow: hidden !important; }
+  .mobile-bottom-nav a.pp-fix-chat-tab.is-open { color: #fff; }
+}
+
+/* ---------- Item 4: visible photo credit ---------- */
+.pp-photo-caption { margin: 6px 0 0; font: 12.5px/1.4 Helvetica, Arial, sans-serif; color: #555; max-width: 640px; }
+.pp-photo-caption .pp-credit { font-weight: 700; color: #333; }
+.tac-evidence-row { flex-wrap: wrap; }
+.tac-evidence figure { margin: 0; max-width: 220px; }
+
+/* ---------- Item 3: timestamp ---------- */
+.timeline-date time { white-space: nowrap; }
+
+/* ---------- Item 5: NEW / UPDATED badges ---------- */
+.pp-badge { display: inline-block; font: 800 10.5px/1 Helvetica, Arial, sans-serif; letter-spacing: .06em;
+  padding: 4px 7px; border-radius: 4px; color: #fff; text-transform: uppercase; vertical-align: middle; }
+.pp-badge--new { background: #b3202a; }
+.pp-badge--updated { background: #1f6feb; }
+
+/* ---------- Item 9: status labels ---------- */
+.tac-stage--open      { background: #2f6f3e !important; color: #fff !important; }
+.tac-stage--arrest-made, .tac-stage--arrested { background: #6b3fa0 !important; color: #fff !important; }
+.tac-stage--charged   { background: #8a5a00 !important; color: #fff !important; }
+.tac-stage--closed    { background: #6b7280 !important; color: #fff !important; }
+.tac-stage--breaking  { background: #b3202a !important; color: #fff !important; }
+.case-list .case-box.pp-is-closed { display: none; }           /* hidden from main list */
+.pp-closed-section .case-box.pp-is-closed { display: block; opacity: .8; }
+.pp-closed-section { margin-top: 28px; }
+.pp-closed-section summary { cursor: pointer; font-weight: 800; }
+
+/* ---------- Item 31: case evidence carousel + scene video (2026-10-31) ---------- */
+.tac-evidence { position: relative; }
+.tac-evidence .tac-evidence-row {
+  display: flex; flex-wrap: nowrap; gap: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; border-radius: 8px;
+}
+.tac-evidence .tac-evidence-row::-webkit-scrollbar { display: none; }
+.tac-evidence .pp-photo { flex: 0 0 100%; max-width: none; margin: 0; scroll-snap-align: start; }
+.tac-evidence .tac-thumb { display: block; width: 100%; border: 0; border-radius: 8px; }
+.tac-evidence .tac-thumb img { width: 100%; height: 340px; object-fit: cover; display: block; }
+@media (max-width: 560px) { .tac-evidence .tac-thumb img { height: 250px; } }
+.tac-evidence .pp-photo-caption { padding: 6px 2px 0; font-size: 13px; color: var(--pp-muted, #64748b); }
+.pp-car-nav { position: absolute; top: 46%; transform: translateY(-50%); z-index: 3;
+  width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(7,17,32,.72); color: #fff; font-size: 22px; line-height: 1; }
+.pp-car-prev { left: 8px; }
+.pp-car-next { right: 8px; }
+.pp-car-count { position: absolute; top: 34px; right: 10px; z-index: 3;
+  background: rgba(7,17,32,.72); color: #fff; font-size: 12.5px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+  font-family: var(--pp-font-sans, "Plus Jakarta Sans", Inter, sans-serif); }
+.tac-case-video { margin: 14px 0; }
+.tac-case-video h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: .6px; text-transform: uppercase;
+  font-family: var(--pp-font-head, "Merriweather", "Lora", Georgia, serif); color: var(--pp-heading, #0f172a); }
+.tac-video-frame { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #000; }
+.tac-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tac-video-frame--x { aspect-ratio: auto; height: 640px; max-width: 600px; margin: 0 auto; }
+.tac-video-file { width: 100%; max-height: 480px; border-radius: 8px; background: #000; display: block; }
+
+/* ---------- Item 31b: carousel geometry, forced (2026-10-31) ---------- */
+.tac-evidence .tac-evidence-row { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; scroll-snap-type: x mandatory !important; }
+.tac-evidence .tac-evidence-row .pp-photo { flex: 0 0 100% !important; width: 100% !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start !important; }
+.tac-evidence .tac-thumb { display: block !important; width: 100% !important; max-width: none !important; }
+.tac-evidence .tac-thumb img { width: 100% !important; max-width: none !important; height: 340px !important; object-fit: cover !important; }
+@media (max-width: 560px) { .tac-evidence .tac-thumb img { height: 250px !important; } }
+/* ---------- Item 32: bright writing on the navy case head + chat (2026-10-31) ---------- */
+@media (max-width: 768px) {
+  .tac-root .case-head .facts-strip dt { color: #aebdd6 !important; }
+  .tac-root .case-head .facts-strip dd { color: #eef2f9 !important; }
+  .tac-root .case-head .pp-case-updated { color: #c3cedf !important; }
+  .tac-root .case-head .follow-note { color: #c3cedf !important; }
+}
+.tac-root .chat-msg .text { color: #e6edf7 !important; }
+.tac-root .chat-msg .who { color: #ffffff !important; }
+.tac-root .chat-msg .when { color: #c3cedf !important; }
+.tac-root .chat-as { color: #c3cedf !important; }
+.tac-root .chat-loading { color: #c3cedf !important; }
+.tac-root .chat-join p { color: #d8e0ee !important; }
+.tac-root .chat-live { color: #c3cedf !important; }
+/* ============================================================
+ ITEM 33 · 2026 SKIN (owner-approved 2026-10-31)
+ Whole room goes dark-first 2026: deep navy surfaces, bright
+ writing, photo cards, big Jakarta headlines, soft shadows.
+ Skin only — same pages, same features. Reversible: delete
+ this block (and the ITEM 33 block in pp-fixes.js).
+ ============================================================ */
+
+/* — palette: flip the room's own design tokens — */
+.tac-root{
+ --tac-paper:#0e1e38;
+ --tac-wash:#081426;
+ --tac-ink:#f2f6fc;
+ --tac-muted:#a7b6cf;
+ --tac-line:#1e2c47;
+ --tac-radius:18px;
+ color:#dbe4f2;
+}
+html,body{background:#060d1a!important;}
+.tac-root{background:#060d1a;}
+.tac-root main.page,.tac-root.page{background:transparent;}
+
+/* — headlines: Plus Jakarta Sans, bold — */
+.tac-root.case-head h1,
+.tac-root.case-box-title,
+.tac-root.tac-trend__name,
+.tac-root.pp-cases-title,
+.tac-root.case-reading h2,
+.tac-root.timeline-item h3{
+ font-family:'Plus Jakarta Sans',sans-serif!important;
+ color:#f2f6fc;
+ letter-spacing:-.01em;
+}
+.tac-root.case-box-title{font-size:16.5px;line-height:1.32;font-weight:800;}
+
+/* — header — */
+.tac-root.site-header{background:#081426!important;border-bottom:3px solid #e5323c;}
+.tac-root.brand{color:#f2f6fc!important;}
+.tac-root.brand span{color:#e5323c;}
+.tac-root.main-menu a{color:#a7b6cf!important;}
+.tac-root.main-menu a.active{color:#ffffff!important;font-weight:700;}
+.tac-root.account-links a{color:#dbe4f2!important;}
+
+/* — home: cases become photo cards in a grid — */
+@media (min-width:900px){
+.tac-root.case-list{display:grid!important;grid-template-columns:1fr 1fr;gap:16px;max-height:none;overflow:visible;padding-right:0;}
+}
+.tac-root.case-box{
+ background:#0e1e38!important;border:1px solid #1e2c47!important;border-radius:18px!important;
+ padding:0!important;margin-bottom:0;overflow:hidden;
+ box-shadow:0 10px 30px rgba(0,0,0,.45);
+ transition:transform.25s ease,border-color.25s ease;
+}
+.tac-root.case-box:hover{transform:translateY(-4px);border-color:#2c4066;}
+.tac-root.case-box-link{display:flex!important;flex-direction:column;color:inherit;}
+.tac-root.pp-case-thumb{
+ width:100%!important;max-width:none!important;height:auto!important;
+ aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1730;
+}
+.tac-root.pp-case-thumb--none{background:linear-gradient(135deg,#101f3a,#0a1730);}
+.tac-root.case-box-body{padding:14px 16px 16px;}
+.tac-root.case-box-meta{color:#a7b6cf!important;}
+.tac-root.pp-case-counts{color:#7e90ae;}
+.tac-root.pp-case-counts strong{color:#dbe4f2;}
+.tac-root.updated-ago{color:#7e90ae!important;}
+
+/* — trending strip — */
+.tac-root.tac-trend__box{background:#0e1e38!important;border:1px solid #1e2c47!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.tac-root.tac-trend__meta{color:#a7b6cf!important;}
+.tac-root.tac-trend__views{color:#7e90ae!important;}
+.tac-root.tac-trend__label{color:#f2f6fc;font-family:'Plus Jakarta Sans',sans-serif;}
+
+/* — search + category: chips retire, dropdown (ITEM 33 JS) takes over — */
+.tac-root.pp-stage-chip{display:none!important;}
+.tac-root.tac-case-search input{
+ background:#081426!important;color:#f2f6fc!important;border:1px solid #1e2c47!important;border-radius:999px!important;
+}
+.tac-root.tac-case-search button{background:#e5323c!important;color:#fff!important;border-radius:999px!important;border:0;}
+.pp-cat-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px;}
+.pp-cat-wrap label{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;color:#f2f6fc;letter-spacing:.04em;}
+.pp-cat-select{background:#081426;color:#f2f6fc;border:1px solid #1e2c47;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;min-width:210px;cursor:pointer;}
+.pp-cat-count{font-size:12.5px;color:#7e90ae;}
+
+/* — see-more buttons (ITEM 33 JS) — */
+.pp-see-more{display:block;margin:18px auto 6px;background:#0d1c34;color:#f2f6fc;border:1px solid #1e2c47;border-radius:999px;padding:12px 26px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;cursor:pointer;}
+.pp-see-more:hover{border-color:#2c4066;}
+
+/* — reserved AdSense spaces (labelled, fixed size, apart from content) — */
+.pp-ad-slot{
+ background:repeating-linear-gradient(45deg,#0b1830,#0b1830 14px,#0c1a33 14px,#0c1a33 28px);
+ border:1.5px dashed #33507e;border-radius:18px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ text-align:center;padding:18px;margin:20px 0;min-height:110px;
+}
+.pp-ad-slot.pp-ad-label{font-size:10px;letter-spacing:.22em;color:#7e90ae;font-weight:700;}
+.pp-ad-slot.pp-ad-size{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:#a7b6cf;font-size:15px;}
+.pp-ad-slot--box{min-height:250px;}
+
+/* — case page — */
+.tac-root.case-head{background:transparent!important;}
+.tac-root.case-kicker{color:#a7b6cf!important;}
+.tac-root.case-kicker a{color:#a7b6cf!important;}
+.tac-root.case-summary{color:#dbe4f2!important;}
+.tac-root.case-head.facts-strip dt{color:#a7b6cf!important;}
+.tac-root.case-head.facts-strip dd{color:#eef2f9!important;}
+.tac-root.timeline-item{background:#0d1c34!important;border:1px solid #1e2c47!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.tac-root.timeline-date{color:#7e90ae!important;}
+.tac-root.timeline-body,.tac-root.pp-update-body{color:#dbe4f2!important;}
+.tac-root.tac-correction-band{background:#2a1416!important;color:#f3c1c1!important;border-color:#6e2a2a!important;}
+
+/* — chat panels — */
+.tac-root.chat{background:#0d1c34!important;border:1px solid #1e2c47!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.tac-root.chat-head{border-bottom:1px solid #1e2c47;}
+.tac-root.pp-chat-title{color:#f2f6fc!important;}
+.tac-root.pp-chat-sub{color:#a7b6cf!important;}
+.tac-root.chat-form input,.tac-root.chat-form textarea{background:#081426!important;color:#f2f6fc!important;border:1px solid #1e2c47!important;}
+
+/* — footer + misc — */
+.tac-root.pp-site-footer{background:transparent!important;color:#7e90ae!important;border-top:1px solid #1e2c47;}
+.tac-root.pp-site-footer a{color:#a7b6cf!important;}
+.tac-root.btn{border-radius:999px!important;}
+.tac-root.pp-more-cases-row{color:#a7b6cf;}
+.tac-root.tac-mobile-scroll-hint,.tac-root.tac-desktop-scroll-hint{color:#7e90ae!important;}
+/* === END ITEM 33 · 2026 SKIN === */
+
+/* ============================================================
+   ITEM 33b · 2026 SKIN — home split-view overrides (2026-10-31)
+   layout-2026-10-24.css hard-styles the home split view LIGHT
+   with high-specificity !important rules (white header, cream
+   .pp-writing-side, white cards, red titles, row cards). These
+   rules match or beat that specificity so the approved dark
+   2026 skin holds on the home page too. Append-only; delete
+   this block to revert.
+   ============================================================ */
+.tac-root.tac-home-split .site-header,
+.tac-root:has(.pp-chat-shell) .site-header{
+  background:#081426 !important;border-bottom:3px solid #e5323c !important;
+}
+.tac-root.tac-home-split .brand{color:#f2f6fc !important;}
+.tac-root.tac-home-split .main-menu a{color:#a7b6cf !important;}
+.tac-root.tac-home-split .main-menu a.active{color:#ffffff !important;font-weight:700;}
+.tac-root .pp-writing-side{background:#060d1a !important;}
+.tac-root.tac-home-split .pp-cases-title{color:#f2f6fc !important;}
+
+@media (min-width:700px){
+  .tac-root.tac-home-split .case-list{
+    display:grid !important;grid-template-columns:1fr 1fr;gap:16px !important;
+    flex-direction:unset !important;
+  }
+}
+.tac-root.tac-home-split .case-box{
+  background:#0e1e38 !important;border:1px solid #1e2c47 !important;
+  border-radius:18px !important;padding:0 !important;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.45) !important;
+}
+.tac-root.tac-home-split .case-box-link{
+  display:flex !important;flex-direction:column !important;
+  align-items:stretch !important;gap:0 !important;
+}
+.tac-root.tac-home-split .pp-case-thumb{
+  width:100% !important;max-width:none !important;height:auto !important;
+  aspect-ratio:16/9;object-fit:cover !important;flex:none !important;border-radius:0 !important;
+}
+.tac-root.tac-home-split .case-box-body{padding:14px 16px 16px !important;flex:1 !important;}
+.tac-root .case-box-title{color:#f2f6fc !important;}
+.tac-root.tac-home-split .case-box-meta{color:#a7b6cf !important;}
+.tac-root.tac-home-split .pp-case-counts{color:#7e90ae !important;}
+.tac-root.tac-home-split .pp-case-counts strong{color:#dbe4f2 !important;}
+.tac-root.tac-home-split .tac-case-search input[type="search"]{
+  background:#081426 !important;color:#f2f6fc !important;border-color:#1e2c47 !important;
+}
+.tac-root.tac-home-split .tac-case-search button{background:#e5323c !important;color:#fff !important;}
+/* === END ITEM 33b === */
+
+/* ============================================================
+   ITEM 33c · 2026 SKIN — finishing fixes (2026-10-31)
+   Found on the live check after 33b: the room title printed
+   near-black on the dark ground, the TRENDING boxes stayed
+   white, and photo-less cases showed a tall blank rectangle.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root .pp-room-title{color:#f2f6fc !important;font-family:'Plus Jakarta Sans',sans-serif !important;}
+.tac-root .pp-room-desc{color:#a7b6cf !important;}
+
+/* trending boxes join the dark skin */
+.tac-root.tac-home-split .tac-trend__box{
+  background:#0e1e38 !important;border:1px solid #1e2c47 !important;
+  border-radius:18px !important;box-shadow:0 10px 30px rgba(0,0,0,.45) !important;
+}
+.tac-root.tac-home-split .tac-trend__name{color:#f2f6fc !important;}
+.tac-root.tac-home-split .tac-trend__meta{color:#a7b6cf !important;}
+.tac-root.tac-home-split .tac-trend__views{color:#7e90ae !important;}
+.tac-root.tac-home-split .tac-trend__label{color:#f2f6fc !important;}
+
+/* photo-less cases: a branded plate instead of a blank hole */
+.tac-root .pp-case-thumb--none{
+  background:linear-gradient(135deg,#12264a,#0a1730) !important;
+  display:flex !important;align-items:center;justify-content:center;
+  aspect-ratio:16/9;width:100%;
+}
+.tac-root .pp-case-thumb--none::after{
+  content:"PROFILOPOLITICS" !important;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  letter-spacing:.28em;font-size:13px;color:rgba(219,228,242,.38) !important;
+}
+/* === END ITEM 33c === */
+/* ============================================================
+   ITEM 34 · PHONE CARDS + PHOTO VIEWER LOCK (2026-11-01)
+   Owner's phone report (Nov 1): on the phone the case cards
+   printed WHITE while the skin's bright titles/meta sat on
+   top — unreadable — and with a photo open the writing under
+   it still scrolled. Phone-card rules below use the strongest
+   selectors on the exact card path so no other sheet can
+   outrank them. The viewer gets a solid cover (nothing shows
+   through) and pairs with the ITEM 34 scroll lock in
+   pp-fixes.js. Append-only; delete this block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  .tac-root.tac-home-split .pp-writing-side .case-list .case-box,
+  .tac-root .case-list .case-box,
+  .tac-root .case-rail .case-box{
+    background:#0e1e38 !important;
+    border:1px solid #1e2c47 !important;
+    border-radius:18px !important;
+    box-shadow:0 10px 30px rgba(0,0,0,.45) !important;
+  }
+  .tac-root .case-list .case-box .case-box-title,
+  .tac-root .case-rail .case-box .case-box-title{color:#f2f6fc !important;}
+  .tac-root .case-list .case-box .case-box-meta,
+  .tac-root .case-rail .case-box .case-box-meta,
+  .tac-root .case-list .case-box .case-box-info,
+  .tac-root .case-rail .case-box .case-box-info{color:#a7b6cf !important;}
+  .tac-root .case-list .case-box .pp-case-counts,
+  .tac-root .case-rail .case-box .pp-case-counts{color:#7e90ae !important;}
+  .tac-root .case-list .case-box .pp-case-counts strong,
+  .tac-root .case-rail .case-box .pp-case-counts strong{color:#dbe4f2 !important;}
+  .tac-root .case-list .case-box .updated-ago,
+  .tac-root .case-rail .case-box .updated-ago{color:#7e90ae !important;}
+}
+
+/* photo viewer: solid cover — no page writing shows through */
+.tac-lightbox{background:#040b16 !important;overscroll-behavior:none !important;}
+
+/* scroll lock while the viewer is open (JS in pp-fixes.js ITEM 34) */
+html.pp-lb-lock,body.pp-lb-lock{overflow:hidden !important;overscroll-behavior:none !important;}
+/* === END ITEM 34 · PHONE CARDS + PHOTO VIEWER LOCK === */
+
+/* ============================================================
+   ITEM 35 · EVERY CASE CARD DARK, EVERY PAGE, EVERY WIDTH (2026-11-01)
+   Owner's phone, fresh loads: the cards in the "More Cases"
+   strip at the bottom of a case page are WHITE with the skin's
+   bright titles on top — unreadable. Cause found in the served
+   markup: that strip lives in .pp-more-cases / .pp-more-cases-row,
+   a case page's root carries no .tac-home-split class, and there
+   is no .case-rail element anywhere — so Item 33b (home-split
+   only) and Item 34 (.case-rail) never reached those cards and
+   layout-2026's white won. These rules carry no media query and
+   use the exact containers, so every case card — home list and
+   More Cases strip alike — is dark with readable writing, and
+   the More Cases heading shows. Append-only; delete to revert.
+   ============================================================ */
+.tac-root .pp-more-cases .case-box,
+.tac-root .case-list .case-box,
+.tac-root .case-box.pp-case-card{
+  background:#0e1e38 !important;
+  border:1px solid #1e2c47 !important;
+  border-radius:18px !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.45) !important;
+}
+.tac-root .pp-more-cases .case-box .case-box-title,
+.tac-root .case-list .case-box .case-box-title{color:#f2f6fc !important;}
+.tac-root .pp-more-cases .case-box .case-box-meta,
+.tac-root .case-list .case-box .case-box-meta,
+.tac-root .pp-more-cases .case-box .case-box-info,
+.tac-root .case-list .case-box .case-box-info{color:#a7b6cf !important;}
+.tac-root .pp-more-cases .case-box .pp-case-counts,
+.tac-root .case-list .case-box .pp-case-counts{color:#7e90ae !important;}
+.tac-root .pp-more-cases .case-box .pp-case-counts strong,
+.tac-root .case-list .case-box .pp-case-counts strong{color:#dbe4f2 !important;}
+.tac-root .pp-more-cases .case-box .updated-ago,
+.tac-root .case-list .case-box .updated-ago{color:#7e90ae !important;}
+.tac-root .pp-more-cases h3{color:#f2f6fc !important;}
+/* === END ITEM 35 · EVERY CASE CARD DARK === */
+
+/* ============================================================
+   ITEM 36 · ADSENSE REVIEW (2026-11-01): hide the empty labelled
+   advert slots until AdSense approves — an empty "Ad space" box
+   reads as an unfinished page to the reviewer. The slots return
+   by removing this one rule.
+   ============================================================ */
+.pp-ad-slot{display:none!important}
+
+/* ============================================================
+   ITEM 37 · CASES AS A LIST ON PHONES (2026-11-01)
+   Owner's order (Nov 1, with his phone screenshot of the big
+   photo cards): "I will prefer this to be a list — so people
+   can see the news they are looking for" / "It has to have
+   photo by the side" / "Let the post go down very well —
+   maybe 30 before more". So in the phone lane the home case
+   list becomes one case per row — photo at the side, writing
+   beside it — and the rows run down the page. Desktop keeps
+   the photo cards exactly as they are. The 30-before-"See
+   more" count itself is set in pp-fixes.js (ITEM 37 there:
+   the home pager limit 12 → 30). Scoped to the home .case-list
+   only — case pages and the More Cases strip are untouched.
+   Append-only; delete this block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  .tac-root.tac-home-split .pp-writing-side .case-list,
+  .tac-root .case-list{
+    display:flex !important;flex-direction:column !important;
+    grid-template-columns:1fr !important;gap:10px !important;
+    max-height:none !important;overflow:visible !important;
+  }
+  .tac-root .case-list .case-box{
+    margin-bottom:0 !important;border-radius:16px !important;
+  }
+  .tac-root.tac-home-split .pp-writing-side .case-list .case-box-link,
+  .tac-root .case-list .case-box-link{
+    display:flex !important;flex-direction:row !important;
+    align-items:stretch !important;gap:12px !important;
+    padding:10px !important;
+  }
+  .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb,
+  .tac-root .case-list .pp-case-thumb{
+    width:104px !important;height:auto !important;min-height:104px !important;
+    flex:0 0 104px !important;aspect-ratio:auto !important;
+    object-fit:cover !important;border-radius:12px !important;
+  }
+  .tac-root .case-list .pp-case-thumb--none{
+    width:104px !important;flex:0 0 104px !important;
+    aspect-ratio:auto !important;min-height:104px !important;
+  }
+  .tac-root .case-list .pp-case-thumb--none::after{
+    font-size:8px !important;letter-spacing:.14em !important;text-align:center !important;
+  }
+  .tac-root .case-list .case-box-body{
+    flex:1 1 auto !important;min-width:0 !important;
+    padding:2px 0 !important;
+    display:flex !important;flex-direction:column !important;
+  }
+  .tac-root .case-list .case-box-title{
+    font-size:15.5px !important;line-height:1.32 !important;
+    display:-webkit-box !important;-webkit-line-clamp:3 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  .tac-root .case-list .case-box-meta{
+    font-size:12.5px !important;line-height:1.4 !important;margin-top:4px !important;
+    display:-webkit-box !important;-webkit-line-clamp:2 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  .tac-root .case-list .pp-case-counts{
+    font-size:12.5px !important;margin-top:auto !important;padding-top:5px !important;
+  }
+  .tac-root .case-list .case-box:hover{transform:none !important;}
+}
+/* === END ITEM 37 · CASES AS A LIST ON PHONES === */
+
+/* ============================================================
+   ITEM 38 · STAGE PILL ROW REMOVED (2026-11-01)
+   Owner's order (Nov 1, with his screenshot of the pill row —
+   "ms Identified / Suspect Arrested / Charged…"): "I don't
+   want this". The pills duplicate the CATEGORY dropdown above
+   them, which already filters by stage — so the whole pill row
+   (.pp-stage-filter) is hidden on every width and the cases
+   start sooner. The dropdown stays as the one stage filter.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root .pp-stage-filter{display:none !important;}
+/* === END ITEM 38 · STAGE PILL ROW REMOVED === */
+
+/* ============================================================
+   ITEM 39 · CASE PAGE SHOWS ONLY THE CASE AND ITS UPDATES (2026-11-01)
+   Owner's order (Nov 1): "When you open a case you should not
+   see anything other than the update — there shouldn't be like
+   more cases you can see or all that." So the "More Cases"
+   strip at the foot of every case page (.pp-more-cases, the 3
+   most recently updated OTHER cases) is removed. A case page
+   is now the case itself and its updates, nothing else. The
+   room chat stays — it is the chat room, not a case list.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root .pp-more-cases{display:none !important;}
+/* === END ITEM 39 · CASE PAGE = ONLY THE CASE AND ITS UPDATES === */
+
+/* ============================================================
+   ITEM 40 · NO "TIMELINE" HEADING ON CASE PAGES (2026-11-01)
+   Owner's order (Nov 1, walking the case page top to bottom):
+   the case opens with the photo and the first news, then the
+   share buttons and the Date / Location / Stage box, "then
+   after that the updates will follow" — and "there is no need
+   to put timeline all that take up spaces". So the "Timeline"
+   heading above the updates is removed; the updates follow
+   the fact box directly. Pairs with ITEM 39 (More Cases strip
+   removed) — a case page is the case and its updates only.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root .case-layout .case-reading > h2{display:none !important;}
+.tac-root .case-layout .case-reading{margin-top:0 !important;padding-top:0 !important;}
+/* === END ITEM 40 · NO TIMELINE HEADING === */
+
+/* ============================================================
+   ITEM 41 · READ MORE ON CASE WRITING (2026-11-01)
+   Owner's order (Nov 1): "The writing should be — after few
+   writing you make it in a way that one will click more if he
+   wants to read all, so it can expand to read more." Long
+   writing on a case page (the first-news summary and each
+   update's body) is cut after 4 lines with a "Read more" link
+   under it; tapping expands the full text ("Read less" folds
+   it back). Short writing is left whole — no button. The
+   collapse class is added by pp-fixes.js ITEM 41 only when
+   the text is actually long. Append-only; delete this block
+   (and the ITEM 41 JS) to revert.
+   ============================================================ */
+.tac-root .pp-rm-collapsed{display:-webkit-box !important;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden !important;}
+.tac-root .pp-rm-btn{display:inline-block;margin:6px 0 2px;padding:2px 0;background:none;border:0;font:inherit;font-size:14.5px;font-weight:700;color:#8fc1ff;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+/* === END ITEM 41 · READ MORE === */
+
+/* ============================================================
+   ITEM 41b · THE MISSING CLAMP FOR THE ROOM'S OWN VIEW MORE
+   (2026-11-01). The server already renders every LONG update
+   body with class "pp-clamped" plus a "View more" button, and
+   chat-static §8.7 already toggles the class + label in place
+   — but NO stylesheet anywhere defined .pp-clamped, so the
+   class did nothing and the writing always showed in full
+   (the owner's complaint, with his Binance screenshot). This
+   block supplies the missing half: a clamped body shows 4
+   lines with the room's own fade at the cut (item-23 design),
+   and the button is styled as a plain link. Short updates are
+   never given the class or the button by the server, so they
+   stay whole. Pairs with the ITEM 41 JS narrowing (updates
+   are the native system's; pp-fixes' own cut now covers only
+   the first-news summary, which has no native button).
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root .timeline-body.pp-update-body.pp-clamped{display:-webkit-box !important;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden !important;-webkit-mask-image:linear-gradient(#000 78%, transparent);mask-image:linear-gradient(#000 78%, transparent);}
+.tac-root .pp-view-more{display:inline-block;margin:6px 0 2px;padding:2px 0;background:none;border:0;font:inherit;font-size:14.5px;font-weight:700;color:#8fc1ff;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+/* === END ITEM 41b · PP-CLAMPED + VIEW MORE === */
+
+/* ============================================================
+   ITEM 42 · THE LAST-UPDATED TIME MUST ALWAYS SHOW (2026-11-01)
+   Owner: "The cases are not showing the time it was last
+   updated." Two faults: (1) ITEM 37 clamped the row meta to
+   2 lines, so on rows with a long place name the trailing
+   "· Updated …" fell on line 3 and was cut off; (2) the meta
+   only ever carried relative words ("just now" — wrongly,
+   even hours later), never the time itself. The clamp comes
+   off here (phone lane, same full path as ITEM 37); the time
+   itself is written by pp-fixes.js ITEM 42 from each card's
+   data-updated-at. Append-only; delete this block (and the
+   ITEM 42 JS) to revert.
+   ============================================================ */
+@media (max-width:991px){
+.tac-root.tac-home-split.pp-writing-side .case-list article.case-box .case-box-meta{display:block !important;-webkit-line-clamp:unset !important;-webkit-box-orient:unset !important;overflow:visible !important;max-height:none !important;}
+}
+/* === END ITEM 42 · UPDATED TIME ALWAYS SHOWS === */
+
+/* ============================================================
+   ITEM 43 · CHAT LIVES ONLY ON THE DESKTOP ROOM HOME — CASES
+   GET COMMENTS (2026-11-01)
+   Owner's orders: "Instead of chat we will put comment in the
+   cases in the individual cases they will have comment" and
+   "Leave the chat on the desktop but delete the chat every
+   other place it can only exist here" (with his photo of the
+   desktop room home — cases left, Chat Room panel right).
+   So: the Chat Room panel stays ONLY on the room home at
+   desktop width. Everywhere else — phones, and every case
+   page — the chat does not exist; each case page carries its
+   own Comments section instead (built by pp-fixes.js ITEM 43
+   on the room's own chat API, one room per case).
+   This CSS is the instant cover (no flash of chat before the
+   JS strips it for real); the JS does the removal and keeps
+   it removed across the room's soft navigation, which swaps
+   the whole body without reloading scripts.
+   Append-only; delete this block (and the ITEM 43 JS) to
+   revert.
+   ============================================================ */
+/* Case pages (and any non-home room page): no chat, any width */
+.tac-root:not(.tac-home-split) .case-chat,
+.tac-root:not(.tac-home-split) .chat-toggle,
+.tac-root:not(.tac-home-split) [data-chat-reopen]{display:none !important;}
+/* Phones: no chat anywhere in the room, home included */
+@media (max-width:991px){
+.tac-root .pp-chat-side,
+.tac-root #tac-mobile-chat-trigger,
+.tac-root [data-chat-reopen]{display:none !important;}
+}
+/* --- Comments (case pages) --- */
+.pp-comments{margin:34px 0 10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);}
+.pp-comments h2{margin:0 0 6px;font-size:21px;font-weight:800;color:#ffffff;}
+.pp-comments .pp-comments-note{margin:0 0 14px;font-size:13.5px;color:#93a4bd;}
+.pp-comment{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.pp-comment-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.pp-comment-name{font-size:14.5px;font-weight:700;color:#ffffff;display:inline-flex;align-items:center;gap:5px;}
+.pp-comment-when{font-size:12.5px;color:#93a4bd;}
+.pp-comment-body{margin-top:4px;font-size:15.5px;line-height:1.65;color:#e8edf5;white-space:pre-wrap;word-wrap:break-word;}
+.pp-comments-empty{padding:8px 0 2px;font-size:15px;color:#c6d2e4;}
+.pp-comment-form{margin-top:18px;}
+.pp-comment-form textarea{width:100%;box-sizing:border-box;min-height:74px;resize:vertical;background:#0d1930;border:1px solid #2a3c5f;border-radius:10px;padding:12px 14px;color:#ffffff;font-size:15.5px;font-family:inherit;}
+.pp-comment-form textarea::placeholder{color:#7e90ac;}
+.pp-comment-actions{margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.pp-comment-post{background:#d0122c;color:#ffffff;border:0;border-radius:999px;padding:10px 24px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+.pp-comment-signin-link{background:none;border:0;color:#8fc1ff;font-size:14px;font-weight:600;cursor:pointer;padding:0;font-family:inherit;}
+.pp-comment-error{display:none;margin-top:10px;font-size:14px;color:#ff9a9a;}
+.pp-comment-auth{display:none;margin-top:14px;background:#0d1930;border:1px solid #2a3c5f;border-radius:10px;padding:16px;}
+.pp-comment-auth.is-open{display:block;}
+.pp-comment-auth .pp-auth-tabs{display:flex;gap:8px;margin-bottom:12px;}
+.pp-comment-auth .pp-auth-tabs button{background:#1a2842;color:#dfe6f2;border:1px solid #2a3c5f;border-radius:8px;padding:7px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
+.pp-comment-auth .pp-auth-tabs button.is-active{background:#d0122c;border-color:#d0122c;color:#ffffff;}
+.pp-comment-auth label{display:block;margin-bottom:10px;font-size:14px;color:#dfe6f2;}
+.pp-comment-auth input{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:#0a1425;border:1px solid #2a3c5f;border-radius:8px;padding:10px 12px;color:#ffffff;font-size:15px;font-family:inherit;}
+.pp-comment-auth .pp-auth-submit{width:100%;background:#d0122c;color:#ffffff;border:0;border-radius:8px;padding:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+/* === END ITEM 43 · CHAT ONLY ON DESKTOP HOME · COMMENTS === */
+
+/* ============================================================
+   ITEM 45 · UPDATED TIME ON PHONE ROWS (2026-11-01) — the JS
+   block in pp-fixes.js appends " · Updated X ago" to the
+   counts line on phone widths (ITEM 37 clamps the meta that
+   carries the time to 2 lines, hiding it). This only keeps
+   the appended words together on one line. Append-only;
+   delete with the JS block to revert.
+   ============================================================ */
+.tac-root .case-list .pp-case-counts .pp-upd-counts{white-space:nowrap;}
+/* === END ITEM 45 · UPDATED TIME ON PHONE ROWS === */
+
+/* ============================================================
+   ITEM 47 · CARDS TAKE 95% OF THE PHONE WIDTH (2026-11-01)
+   Owner, marking both sides of his phone screenshot: "This
+   space is so much — can we take 95 percent of that space."
+   The room's .page wrapper pads 20px on each side at every
+   width; on a phone that throws away a tenth of the screen.
+   In the phone lane the side padding becomes 2.5% of the
+   screen width each side, so the content — search, category
+   and the case rows — takes 95%. Desktop is untouched.
+   Append-only; delete this block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  .tac-root .page{padding-left:2.5vw !important;padding-right:2.5vw !important;}
+}
+/* === END ITEM 47 · 95% PHONE WIDTH === */
+
+/* ============================================================
+   ITEM 48 · SHORTER, WIDER PHONE ROWS (2026-11-01)
+   Owner, on the widened list: "Still much — reduce the
+   height and increase the width by another 90 percent to
+   eat up that space." So in the phone lane: (1) the page
+   side padding drops from ITEM 47's 2.5% to 0.5% of the
+   screen width each side — the rows run nearly edge to
+   edge; (2) each row gets shorter — the title clamps at
+   2 lines instead of 3, the photo narrows 104px -> 96px
+   (which also gives the writing more width, so titles and
+   counts wrap less), and the card padding and list gaps
+   tighten. Desktop is untouched. Append-only; delete this
+   block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  .tac-root .page{padding-left:.5vw !important;padding-right:.5vw !important;}
+  .tac-root .case-list{gap:8px !important;}
+  .tac-root.tac-home-split .pp-writing-side .case-list .case-box-link,
+  .tac-root .case-list .case-box-link{padding:7px 8px !important;gap:10px !important;}
+  .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb,
+  .tac-root .case-list .pp-case-thumb{width:96px !important;flex:0 0 96px !important;min-height:96px !important;}
+  .tac-root .case-list .pp-case-thumb--none{width:96px !important;flex:0 0 96px !important;min-height:96px !important;}
+  .tac-root.tac-home-split .pp-writing-side .case-list .case-box-title,
+  .tac-root .case-list .case-box-title{-webkit-line-clamp:2 !important;}
+  .tac-root .case-list .case-box-meta{margin-top:3px !important;}
+  .tac-root .case-list .pp-case-counts{padding-top:3px !important;}
+}
+/* === END ITEM 48 · SHORTER, WIDER PHONE ROWS === */
+
+/* ============================================================
+   ITEM 50 - NEXT-UPDATE BOX READABLE (2026-11-02)
+   The case page "Next expected update" box (base style.css
+   .next-update) sits on a cream background (#fff8e6) but the
+   base rule sets no text colour, so it inherits the page's
+   near-white writing - pale text on cream, unreadable (user
+   screenshot, Louisville Kelley case, 2026-11-02). Give the
+   box the brand's dark navy text. Append-only; delete this
+   block to revert.
+   ============================================================ */
+.next-update{color:#1a2842 !important;}
+.next-update strong{color:#1a2842 !important;}
+/* === END ITEM 50 - NEXT-UPDATE TEXT COLOUR === */
+
+/* ============================================================
+   === ITEM 51 - EVIDENCE HEADING CONTRAST (2026-11-05) ===
+   The case page sits on a very dark navy background, but the
+   base rule (item18-photos.css) colours the "Evidence" heading
+   dark slate (#0f172a) at 13px - dark on dark, barely legible
+   (verified live, East Conemaugh case, 2026-11-05). Make it
+   white, larger and bolder, like the Comments heading below
+   it. Append-only; delete this block to revert.
+   ============================================================ */
+.tac-evidence h4{color:#ffffff !important;font-size:16px !important;font-weight:800;letter-spacing:1px;}
+/* === END ITEM 51 - EVIDENCE HEADING CONTRAST === */
+
+/* ============================================================
+   === ITEM 52 - NEXT CASE LINK (2026-11-05) ===
+   The case page foot carries a "Next case: <name> ->" link so
+   a reader can keep moving through the room. Style it as a
+   clear, readable navigation line on the dark page.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.pp-next-case{margin:18px 0 6px;font-size:16px;font-weight:700;}
+.pp-next-case a{color:#ffffff !important;text-decoration:underline;}
+/* === END ITEM 52 - NEXT CASE LINK === */
+
+/* ============================================================
+   === ITEM 53 - RELATED CASES STRIP BACK ON (2026-11-05) ===
+   ITEM 39 (2026-11-01) hid the case-page foot strip because it
+   showed 3 unrelated "most recently updated" cases. The owner
+   has since approved (2026-11-05, room upgrade item 3) a
+   RELATED cases strip on case pages - same state first, then
+   same stage - which is what the strip now carries. This block
+   reverses ITEM 39's display:none for that strip only.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root .pp-more-cases{display:block !important;}
+/* === END ITEM 53 - RELATED CASES STRIP BACK ON === */
+
+/* ============================================================
+   === ITEM 54 - ROOM HOME PHONE: ALL FOOTBALL ARRANGEMENT (2026-11-08) ===
+   Owner's order (2026-11-08): "Make same changes here" — the
+   room home on phones gets the same slim arrangement as the
+   app News home: the tall stacked top goes, cases start high.
+   (1) masthead slimmer, brand smaller; (2) main menu on ONE
+   scrollable row (the ITEM 74 chips pattern) instead of
+   wrapping to three rows; (3) room title one line, the
+   description held to one line — words kept, space saved;
+   (4) trending boxes shorter (photo strip 60px, name still
+   2 full lines, stage + views line kept). Phone lane only
+   (max-width:991px), room HOME only (.tac-home-split);
+   desktop and case pages untouched.
+   Append-only; delete this block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  .tac-root.tac-home-split .pp-writing-side{padding-top:8px !important;}
+  .tac-root.tac-home-split .masthead{padding:8px 12px !important;}
+  .tac-root.tac-home-split .brand{font-size:22px !important;}
+  .tac-root.tac-home-split .main-menu{
+    flex-wrap:nowrap !important;overflow-x:auto !important;
+    gap:16px !important;padding:0 12px 8px !important;
+    font-size:13.5px !important;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .tac-root.tac-home-split .main-menu::-webkit-scrollbar{display:none;}
+  .tac-root.tac-home-split .main-menu a{white-space:nowrap !important;flex:none !important;padding:2px 1px !important;}
+  .tac-root.tac-home-split .pp-room-title{font-size:20px !important;line-height:1.2 !important;margin:0 0 3px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tac-root.tac-home-split .pp-room-desc{
+    font-size:13px !important;line-height:1.35 !important;margin:0 0 10px !important;
+    display:-webkit-box !important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tac-root.tac-home-split .tac-trend{margin:0 0 10px !important;}
+  .tac-root.tac-home-split .tac-trend__label{margin:0 0 6px !important;}
+  .tac-root.tac-home-split .tac-trend__box{height:auto !important;border-radius:12px !important;}
+  .tac-root.tac-home-split .tac-trend__photo{height:60px !important;}
+  .tac-root.tac-home-split .pp-cases-title{margin:0 0 2px !important;}
+}
+/* === END ITEM 54 - ROOM HOME PHONE ARRANGEMENT === */
+
+/* ============================================================
+   === ITEM 55 - ROOM IN THE APP: ALL FOOTBALL FORM (2026-11-08) ===
+   Owner's order (2026-11-08): "Drop the old footer, let's use
+   the new foot — the 2nd Amendment needs to look this way"
+   (with the All Football app as the picture). When a room page
+   is opened INSIDE the Profilo Community app (the ITEM 55
+   script in pp-fixes.js detects the frame and adds .pp-appmode
+   to <html>), the room home takes the flat model form: white
+   ground, no cards or shadows, the stage chips become text
+   tabs with a red underline on the active one, trending
+   becomes slim photo-left rows, and cases run as photo-left
+   rows grouped under date bands (bands inserted by the
+   script). The room's own header, title block and mobile
+   bottom nav stand down inside the app — the app's bar names
+   the screen and the app's new footer below the frame is the
+   footer. Case pages in the app lose only the old footer.
+   The public website is unchanged: every rule needs
+   .pp-appmode, which only the app frame sets. Phone lane
+   only (max-width:991px). Append-only; delete this block
+   (and the ITEM 55 script in pp-fixes.js) to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode body{background:#ffffff !important;}
+  html.pp-appmode .mobile-bottom-nav{display:none !important;}
+  html.pp-appmode .tac-root.tac-home-split{background:#ffffff !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side{background:#ffffff !important;padding-top:10px !important;}
+  html.pp-appmode .tac-root.tac-home-split .site-header{display:none !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-head-section{display:none !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-stage-filter{
+    border-bottom:1px solid #e5e7eb !important;gap:18px !important;
+    margin:0 0 4px !important;padding:0 2px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-stage-chip{
+    background:transparent !important;border:none !important;box-shadow:none !important;
+    color:#4b5563 !important;font-size:14.5px !important;font-weight:600 !important;
+    padding:9px 1px !important;border-radius:0 !important;white-space:nowrap !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-stage-chip--active{
+    color:#111418 !important;font-weight:800 !important;
+    background:linear-gradient(#d0122c,#d0122c) bottom center / 62% 3px no-repeat !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend{margin:6px 0 0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__label{color:#111418 !important;font-size:12px !important;margin:0 0 2px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__row{flex-direction:column !important;gap:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__box{
+    position:relative !important;flex-direction:row !important;align-items:flex-start !important;
+    background:#ffffff !important;border:none !important;border-bottom:1px solid #e5e7eb !important;
+    border-radius:0 !important;box-shadow:none !important;height:auto !important;
+    padding:9px 2px 22px !important;gap:10px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__photo{width:86px !important;height:62px !important;flex:0 0 86px !important;border-radius:8px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__name{
+    color:#14181d !important;font-size:14.5px !important;padding:0 !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;font-weight:700 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__meta{position:absolute !important;right:2px !important;bottom:5px !important;margin:0 !important;padding:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-cases-title{color:#111418 !important;font-size:17px !important;margin:12px 0 6px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search input[type="search"]{background:#f3f4f6 !important;border:1px solid #e5e7eb !important;color:#111418 !important;border-radius:10px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search button{border-radius:10px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list{gap:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box{
+    background:#ffffff !important;border:none !important;border-bottom:1px solid #e5e7eb !important;
+    border-radius:0 !important;box-shadow:none !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-link{
+    flex-direction:row !important;align-items:flex-start !important;gap:12px !important;padding:10px 2px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb{
+    width:110px !important;flex:0 0 110px !important;height:82px !important;min-height:0 !important;
+    aspect-ratio:auto !important;object-fit:cover !important;border-radius:8px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb--none{
+    width:110px !important;flex:0 0 110px !important;height:82px !important;min-height:0 !important;border-radius:8px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-body{position:relative !important;padding:0 0 17px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-title{
+    color:#14181d !important;font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:16.5px !important;font-weight:700 !important;line-height:1.32 !important;
+    -webkit-line-clamp:3 !important;margin:2px 0 3px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-meta{color:#6b7280 !important;font-size:12px !important;margin-top:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-counts{
+    position:absolute !important;right:0 !important;bottom:0 !important;margin:0 !important;padding:0 !important;
+    color:#6b7280 !important;font-size:12px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-counts strong{color:#374151 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-top-badges{margin-bottom:1px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .tac-stage{font-size:9px !important;padding:1px 6px !important;}
+  html.pp-appmode .pp-date-band{
+    background:#f3f4f6;color:#d0122c;text-align:center;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif;
+    font-size:14.5px;font-weight:600;padding:7px 0;margin:0 -14px;
+  }
+}
+/* === END ITEM 55 - ROOM IN THE APP: ALL FOOTBALL FORM === */
+
+/* ============================================================
+   === ITEM 56 - ROOM IN THE APP: TABS, TRENDING + ROW FIXES (2026-11-08) ===
+   Follow-up to ITEM 55, from its live test in the app:
+   (1) The stage CHIPS never render — ITEM 33 (2026 skin)
+       retired them for a CATEGORY dropdown (#ppCatSelect) and
+       a CSS rule hides the chip row on every width. So the
+       app now gets real text TABS (built by the ITEM 56
+       script in pp-fixes.js from the dropdown's own options,
+       driving the same dropdown), and the dropdown block
+       itself (.pp-cat-wrap) stands down inside the app.
+   (2) TRENDING rows clipped: ITEM 55 assumed the box was
+       already a flex row; at the app frame's width it is not.
+       The rules below are complete — box display, photo size
+       and the name's shrink/clamp are all stated here.
+   (3) Case rows take the close-up form the owner sent: the
+       stage tag sits UNDER the headline and the place/date
+       line leaves the row (the date band carries the date);
+       counts stay bottom-right.
+   (4) The site editorial footer block (.pp-site-footer) and
+       the floating Chat button stand down inside the app —
+       the app's footer is the footer, and the general chat
+       panel is desktop-only by the owner's Nov 1 ruling.
+   In-app only (.pp-appmode), phone lane only. Append-only;
+   delete this block (and the ITEM 56 script) to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode .tac-root.tac-home-split .pp-cat-wrap{display:none !important;}
+  html.pp-appmode .pp-room-footer-wrap{display:none !important;}
+  html.pp-appmode .pp-site-footer{display:none !important;}
+  html.pp-appmode #tac-mobile-chat-trigger{display:none !important;}
+  html.pp-appmode .pp-app-tabs{
+    display:flex;gap:18px;overflow-x:auto;border-bottom:1px solid #e5e7eb;
+    padding:0 2px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  html.pp-appmode .pp-app-tabs::-webkit-scrollbar{display:none;}
+  html.pp-appmode .pp-app-tab{
+    background:none !important;border:none !important;box-shadow:none !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif;
+    font-size:14.5px;font-weight:600;color:#4b5563;
+    padding:9px 1px;white-space:nowrap;cursor:pointer;
+  }
+  html.pp-appmode .pp-app-tab.on{
+    color:#111418;font-weight:800;
+    background:linear-gradient(#d0122c,#d0122c) bottom center / 62% 3px no-repeat !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__row{display:block !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__box{display:flex !important;flex-direction:row !important;align-items:flex-start !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__photo{flex:0 0 86px !important;width:86px !important;height:62px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__name{
+    flex:1 1 auto !important;min-width:0 !important;
+    display:-webkit-box !important;-webkit-line-clamp:2 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-title{order:1 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-top-badges{order:2 !important;margin:4px 0 0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-meta{display:none !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-see-more{
+    background:none !important;border:none !important;border-top:1px solid #e5e7eb !important;
+    border-radius:0 !important;box-shadow:none !important;color:#d0122c !important;
+    width:100% !important;margin:0 !important;padding:14px 0 !important;
+  }
+}
+/* === END ITEM 56 - ROOM IN THE APP: TABS, TRENDING + ROW FIXES === */
+
+/* ============================================================
+   === ITEM 57 - ROOM IN THE APP: KEEP THE ROOM'S OWN COLOUR (2026-11-08) ===
+   Owner's correction (2026-11-08, with his screenshot of the
+   room's navy home): "But I want to retain the Colour." The
+   white All Football restyle of ITEMs 55/56 is REVERSED inside
+   the app: the room keeps its own navy skin — the same values
+   the website phone lane already runs (ITEMs 33b/33c/34/37:
+   ground #060d1a, cards #0e1e38 with the #1e2c47 line, ink
+   #f2f6fc, muted #a7b6cf, counts #7e90ae, serif case titles,
+   badges above the headline, the place/date and counts lines
+   back in the rows, the CATEGORY dropdown as the one stage
+   filter). What STAYS from 55/56: the room's own header, title
+   block, mobile nav, editorial footer and chat button stand
+   down inside the app — the app bar names the screen and the
+   app's footer is the footer. The ITEM 55 date bands and the
+   ITEM 56 text tabs stand down. Companion ITEM 57 script in
+   pp-fixes.js reports the page height to the app shell so the
+   frame stretches full-length and the app scrolls ONCE.
+   In-app only (.pp-appmode), phone lane only. Append-only;
+   delete this block (and the ITEM 57 script) to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode body{background:#060d1a !important;}
+  html.pp-appmode .tac-root.tac-home-split{background:#060d1a !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side{background:#060d1a !important;padding-top:8px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-cases-title{color:#f2f6fc !important;font-size:20px !important;margin:0 0 2px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search input[type="search"]{background:#081426 !important;color:#f2f6fc !important;border-color:#1e2c47 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend{margin:0 0 10px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__label{color:#f2f6fc !important;margin:0 0 6px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__row{display:flex !important;flex-direction:row !important;gap:8px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__box{
+    display:flex !important;flex-direction:column !important;align-items:stretch !important;
+    position:static !important;height:auto !important;padding:0 !important;gap:0 !important;
+    background:#0e1e38 !important;border:1px solid #1e2c47 !important;border-radius:12px !important;
+    box-shadow:0 10px 30px rgba(0,0,0,.45) !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__photo{flex:none !important;width:auto !important;height:60px !important;border-radius:0 !important;display:block !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__name{
+    flex:0 1 auto !important;min-width:0 !important;color:#f2f6fc !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:14.5px !important;font-weight:700 !important;padding:6px 8px 0 !important;
+    display:-webkit-box !important;-webkit-line-clamp:2 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__meta{position:static !important;color:#a7b6cf !important;margin:0 !important;padding:3px 8px 8px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list{gap:10px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box{
+    background:#0e1e38 !important;border:1px solid #1e2c47 !important;
+    border-radius:16px !important;box-shadow:0 10px 30px rgba(0,0,0,.45) !important;
+    margin-bottom:0 !important;padding:0 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-link{
+    display:flex !important;flex-direction:row !important;align-items:stretch !important;
+    gap:12px !important;padding:10px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb{
+    width:104px !important;flex:0 0 104px !important;height:auto !important;min-height:104px !important;
+    aspect-ratio:auto !important;object-fit:cover !important;border-radius:12px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb--none{
+    width:104px !important;flex:0 0 104px !important;height:auto !important;min-height:104px !important;
+    aspect-ratio:auto !important;border-radius:12px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-body{
+    position:static !important;padding:2px 0 !important;display:flex !important;
+    flex-direction:column !important;flex:1 1 auto !important;min-width:0 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-title{
+    order:0 !important;color:#f2f6fc !important;
+    font-family:'Merriweather',Georgia,'Times New Roman',serif !important;
+    font-size:15.5px !important;font-weight:700 !important;line-height:1.32 !important;margin:0 !important;
+    display:-webkit-box !important;-webkit-line-clamp:3 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-top-badges{order:0 !important;margin:0 0 4px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-meta{
+    display:-webkit-box !important;color:#a7b6cf !important;font-size:12.5px !important;
+    line-height:1.4 !important;margin:4px 0 0 !important;
+    -webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-counts{
+    position:static !important;color:#7e90ae !important;font-size:12.5px !important;
+    margin:0 !important;margin-top:auto !important;padding:5px 0 0 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-counts strong{color:#dbe4f2 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .tac-stage{font-size:11px !important;padding:3px 9px !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-cat-wrap{display:flex !important;}
+  html.pp-appmode .pp-app-tabs{display:none !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-see-more{
+    display:block !important;background:#0d1c34 !important;color:#f2f6fc !important;
+    border:1px solid #1e2c47 !important;border-radius:999px !important;box-shadow:none !important;
+    width:auto !important;margin:18px auto 6px !important;padding:12px 26px !important;
+  }
+}
+/* === END ITEM 57 - ROOM IN THE APP: KEEP THE ROOM'S OWN COLOUR === */
+
+/* ============================================================
+   === ITEM 59 - ROOM IN THE APP: THE FLAT STRUCTURE, THE ROOM'S NAVY (2026-11-08) ===
+   Owner's final word on the form (2026-11-08, sending back the
+   flat-design screenshot): "I prefer how you design it here —
+   just keep the Colour of how it is now — but this structure
+   is good for me." So: the STRUCTURE of ITEMs 55/56 (slim
+   trending rows, date bands, flat photo-left case rows, counts
+   bottom-right, the stage tag under the headline) in the
+   COLOUR of ITEM 57 — the room's own navy (#060d1a ground,
+   #1e2c47 hairlines, #f2f6fc ink, #a7b6cf muted, #7e90ae
+   counts, #0e1e38 band with the room red). The CATEGORY
+   dropdown stays as the filter (ITEM 57). In-app only
+   (.pp-appmode), phone lane only. Append-only; delete this
+   block to revert to the ITEM 57 form.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode .tac-root.tac-home-split .pp-cases-title{color:#f2f6fc !important;font-size:17px !important;margin:12px 0 6px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend{margin:6px 0 0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__label{color:#f2f6fc !important;font-size:12px !important;margin:0 0 2px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__row{display:block !important;flex-direction:column !important;gap:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__box{
+    display:flex !important;flex-direction:row !important;align-items:flex-start !important;
+    position:relative !important;height:auto !important;padding:9px 2px 22px !important;gap:10px !important;
+    background:transparent !important;border:none !important;border-bottom:1px solid #1e2c47 !important;
+    border-radius:0 !important;box-shadow:none !important;overflow:visible !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__photo{flex:0 0 86px !important;width:86px !important;height:62px !important;border-radius:8px !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__name{
+    flex:1 1 auto !important;min-width:0 !important;color:#f2f6fc !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:14.5px !important;font-weight:700 !important;padding:0 !important;
+    display:-webkit-box !important;-webkit-line-clamp:2 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-trend__meta{position:absolute !important;right:2px !important;bottom:5px !important;color:#a7b6cf !important;margin:0 !important;padding:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list{gap:0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box{
+    background:transparent !important;border:none !important;border-bottom:1px solid #1e2c47 !important;
+    border-radius:0 !important;box-shadow:none !important;margin-bottom:0 !important;padding:0 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-link{
+    display:flex !important;flex-direction:row !important;align-items:flex-start !important;
+    gap:12px !important;padding:10px 2px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb{
+    width:110px !important;flex:0 0 110px !important;height:82px !important;min-height:0 !important;
+    aspect-ratio:auto !important;object-fit:cover !important;border-radius:8px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-thumb--none{
+    width:110px !important;flex:0 0 110px !important;height:82px !important;min-height:0 !important;
+    aspect-ratio:auto !important;border-radius:8px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-body{
+    position:relative !important;padding:0 0 17px !important;display:flex !important;
+    flex-direction:column !important;flex:1 1 auto !important;min-width:0 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-title{
+    order:1 !important;color:#f2f6fc !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:16.5px !important;font-weight:700 !important;line-height:1.32 !important;margin:2px 0 3px !important;
+    display:-webkit-box !important;-webkit-line-clamp:3 !important;
+    -webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-top-badges{order:2 !important;margin:4px 0 0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .case-box-meta{display:none !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-counts{
+    position:absolute !important;right:0 !important;bottom:0 !important;
+    color:#7e90ae !important;font-size:12px !important;margin:0 !important;padding:0 !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .pp-case-counts strong{color:#dbe4f2 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-writing-side .case-list .tac-stage{font-size:9px !important;padding:1px 6px !important;}
+  html.pp-appmode .pp-date-band{
+    background:#0e1e38 !important;color:#e5323c !important;
+    text-align:center !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:14.5px !important;font-weight:700 !important;padding:7px 0 !important;margin:0 -14px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .pp-see-more{
+    display:block !important;background:none !important;color:#e5323c !important;
+    border:none !important;border-top:1px solid #1e2c47 !important;border-radius:0 !important;
+    box-shadow:none !important;width:100% !important;margin:0 !important;padding:14px 0 !important;
+  }
+}
+/* === END ITEM 59 - THE FLAT STRUCTURE, THE ROOM'S NAVY === */
+
+/* ============================================================
+   === ITEM 60 - ROOM IN THE APP: THE CASE PAGE, ARRANGED (2026-11-08) ===
+   Owner's order (2026-11-08, on the Senatobia case page in the
+   app): "This is not arrange — you need to go to pages of news
+   one by one and use the standard of all football and arrange
+   this arrangement and straighten them out to be standard and
+   modern." So the case PAGE gets the same pass the list got:
+   the All Football article order (compact bold headline, slim
+   meta line, clean body, media, comments at the foot) — flat
+   and modern, in the room's navy (ITEM 57 colours). The big
+   serif headline becomes a tight sans headline; the boxed
+   facts grid becomes flat rows with hairlines; share buttons
+   slim down; updates run as flat blocks. The room's own top
+   header also stands down on case pages inside the app (the
+   app bar names the screen). In-app only (.pp-appmode),
+   phone lane only. Append-only; delete this block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode .site-header{display:none !important;}
+  html.pp-appmode .case-head{padding-top:10px !important;}
+  html.pp-appmode .case-kicker{font-size:13px !important;margin:0 0 8px !important;}
+  html.pp-appmode .case-head h1{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:25px !important;font-weight:800 !important;line-height:1.22 !important;
+    letter-spacing:-.01em !important;color:#f2f6fc !important;margin:0 0 10px !important;
+  }
+  html.pp-appmode .case-summary{font-size:16.5px !important;line-height:1.55 !important;color:#dbe4f2 !important;margin:0 0 14px !important;}
+  html.pp-appmode .pp-case-share{display:flex !important;gap:8px !important;margin:0 0 16px !important;}
+  html.pp-appmode .pp-case-share > *{
+    padding:7px 14px !important;font-size:13.5px !important;border-radius:8px !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;font-weight:700 !important;
+  }
+  html.pp-appmode .facts-strip{
+    background:transparent !important;border:none !important;border-top:1px solid #1e2c47 !important;
+    border-radius:0 !important;box-shadow:none !important;margin:0 0 4px !important;padding:0 !important;
+  }
+  html.pp-appmode .facts-strip > div{
+    display:flex !important;justify-content:space-between !important;align-items:flex-start !important;
+    gap:16px !important;padding:9px 0 !important;border-bottom:1px solid #1e2c47 !important;
+    background:transparent !important;
+  }
+  html.pp-appmode .facts-strip dt{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:11.5px !important;font-weight:700 !important;letter-spacing:.08em !important;
+    text-transform:uppercase !important;color:#7e90ae !important;padding-top:3px !important;flex:0 0 auto !important;
+  }
+  html.pp-appmode .facts-strip dd{margin:0 !important;font-size:15px !important;line-height:1.4 !important;color:#f2f6fc !important;text-align:right !important;}
+  html.pp-appmode .pp-case-updated{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:12.5px !important;color:#7e90ae !important;margin:10px 0 0 !important;
+  }
+  html.pp-appmode .tac-evidence{margin-top:16px !important;}
+  html.pp-appmode .tac-evidence h4{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:13px !important;font-weight:800 !important;letter-spacing:.1em !important;
+    text-transform:uppercase !important;color:#f2f6fc !important;margin:0 0 8px !important;
+  }
+  html.pp-appmode .tac-evidence-row img{border-radius:8px !important;}
+  html.pp-appmode .follow-box{margin:14px 0 0 !important;}
+  html.pp-appmode .follow-box .btn{
+    background:#e5323c !important;border:none !important;border-radius:8px !important;color:#ffffff !important;
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:14px !important;font-weight:800 !important;padding:9px 16px !important;
+  }
+  html.pp-appmode .follow-box .follow-label{color:#a7b6cf !important;font-size:13px !important;}
+  html.pp-appmode .case-reading > h2{display:none !important;}
+  html.pp-appmode .timeline{margin:0 !important;padding:0 !important;list-style:none !important;}
+  html.pp-appmode .timeline-item{
+    background:transparent !important;border:none !important;border-bottom:1px solid #1e2c47 !important;
+    border-radius:0 !important;box-shadow:none !important;padding:14px 0 !important;margin:0 !important;
+  }
+  html.pp-appmode .timeline-date{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:12.5px !important;color:#7e90ae !important;margin:0 0 5px !important;
+  }
+  html.pp-appmode .timeline-item h3{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:16.5px !important;font-weight:700 !important;line-height:1.35 !important;
+    color:#f2f6fc !important;margin:0 0 6px !important;
+  }
+  html.pp-appmode .timeline-body{font-size:16px !important;line-height:1.55 !important;color:#dbe4f2 !important;}
+  html.pp-appmode .pp-chat{margin-top:18px !important;}
+  html.pp-appmode .pp-chat-title{
+    font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+    font-size:17px !important;font-weight:800 !important;color:#f2f6fc !important;
+  }
+}
+/* === END ITEM 60 - THE CASE PAGE, ARRANGED === */
+
+/* ============================================================
+   === ITEM 61 - ROOM IN THE APP: SEARCH + CATEGORY ON ONE LINE (2026-11-08) ===
+   Owner's order (2026-11-08, on the two stacked rows): "Why
+   can't these two be in one line." In the app the search row
+   and the CATEGORY row merge into ONE line: the ITEM 61 script
+   in pp-fixes.js moves the category select into the search
+   form's row — [ Find a case… ] [ All categories ] [ Search ] —
+   the CATEGORY label stands down (the select names itself),
+   and the "Showing X of Y cases" count keeps its own small
+   line underneath. The website keeps its two rows. In-app
+   only (.pp-appmode), phone lane only. Append-only; delete
+   this block (and the ITEM 61 script) to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search{
+    display:flex !important;gap:8px !important;align-items:stretch !important;margin:0 0 4px !important;flex-wrap:wrap !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search input[type="search"]{flex:1 1 auto !important;min-width:96px !important;order:1 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search .pp-cat-select{
+    flex:0 1 auto !important;min-width:140px !important;max-width:48% !important;width:auto !important;order:2 !important;
+    padding:0 8px !important;font-size:13.5px !important;
+  }
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search button{flex:0 0 auto !important;padding:0 10px !important;order:3 !important;}
+  html.pp-appmode .tac-root.tac-home-split .tac-case-search .tac-search-clear{order:4 !important;flex:1 0 100% !important;align-self:center !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-cat-wrap{margin:2px 0 0 !important;}
+  html.pp-appmode .tac-root.tac-home-split .pp-cat-wrap label{display:none !important;}
+}
+/* === END ITEM 61 - SEARCH + CATEGORY ON ONE LINE === */
+
+/* ============================================================
+   === ITEM 62 - ROOM IN THE APP: A WAY HOME ON CASE PAGES (2026-11-08) ===
+   Companion to ITEM 62 in pp-fixes.js. The "‹ Room home" link
+   the script plants at the top of a case page, in the room's
+   own navy dress: a slim, clearly tappable row with a hairline
+   under it. In-app only (.pp-appmode), phone lane only - the
+   website room never shows it. Append-only; delete this block
+   (and the ITEM 62 script) to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode .pp-room-home-link{
+    display:block !important;padding:12px 2px 10px !important;margin:0 0 6px !important;
+    font-family:'Plus Jakarta Sans',sans-serif !important;font-size:15.5px !important;font-weight:700 !important;
+    color:#f2f6fc !important;text-decoration:none !important;
+    border-bottom:1px solid #1e2c47 !important;
+  }
+}
+/* === END ITEM 62 - A WAY HOME ON CASE PAGES === */
+
+/* ============================================================
+   ITEM 63 - CASE PAGE: VIEWER CLOSE ALWAYS REACHABLE
+   (2026-11-08)
+   Companion to ITEM 63 in pp-fixes.js (owner's phone report,
+   2026-11-08: tapping a case photo opened a dark viewer
+   with no way out). In the app the room page sits inside a
+   frame whose top is covered by the app shell, so the
+   viewer's Close button in the top corner can be hidden
+   underneath it. Drop the Close button lower and make it
+   solid so it is always visible and tappable, and keep the
+   viewer above the page it covers. Append-only; delete
+   this block (and ITEM 63 in pp-fixes.js) to revert.
+   ============================================================ */
+.tac-lightbox{z-index:99999 !important;}
+.tac-lightbox .tac-lb-close{
+  top:52px !important;right:12px !important;
+  background:rgba(4,11,22,.85) !important;border:1px solid rgba(255,255,255,.45) !important;
+  border-radius:999px !important;width:46px !important;height:46px !important;
+  font-size:30px !important;line-height:1 !important;padding:0 !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+}
+/* === END ITEM 63 - VIEWER CLOSE ALWAYS REACHABLE === */
+
+/* ============================================================
+   ITEM 64 - CASE PAGE IN THE APP: FLAT FOLLOW ROW, NO
+   CREAM BOX (2026-11-08)
+   Owner's phone report (2026-11-08, on his recording of the
+   Krakow case): showing the Follow button area. On his
+   screen the "Next expected update" line sat in a cream
+   box - a light card lifted from the website's light
+   design, foreign to the room's flat dark in-app form -
+   and the Follow button travelled with that boxed stack
+   instead of sitting as one flat row on the navy ground.
+   In the app only: the next-update line becomes one flat
+   line of writing on the ground (no box, no border), and
+   the Follow box loses its card dress - the red button and
+   its note sit in one row directly on the navy, the same
+   flat form as the rest of the in-app case page (ITEM
+   57/60). The website keeps its cream box. Append-only;
+   delete this block to revert.
+   ============================================================ */
+@media (max-width: 991px){
+  html.pp-appmode .next-update{
+    background:transparent !important;border:none !important;border-radius:0 !important;
+    padding:2px 0 0 !important;margin:14px 0 0 !important;
+    color:#dbe4f2 !important;font-size:14.5px !important;
+  }
+  html.pp-appmode .next-update strong{color:#f2f6fc !important;}
+  html.pp-appmode .follow-box{
+    background:transparent !important;border:none !important;border-radius:0 !important;
+    padding:0 !important;margin:12px 0 0 !important;
+  }
+  html.pp-appmode .follow-box .follow-form{
+    display:flex !important;align-items:center !important;gap:12px !important;flex-wrap:wrap !important;
+  }
+}
+/* === END ITEM 64 - FLAT FOLLOW ROW, NO CREAM BOX === */
+
+/* ============================================================
+   ITEM 63b - CASE PAGE: ONLY THE FIRST CAPTION SHOWS
+   (2026-11-08)
+   Companion to ITEM 63 in pp-fixes.js. Five live tests
+   showed the second copy of a case photo's caption is a
+   late-built element whose exact place in the page could
+   not be pinned down - but both copies carry the class
+   .pp-photo-caption (both are styled by this file's rules
+   for that class). So the evidence block shows exactly
+   ONE of them: the first in the page (the template's own
+   caption, verified narrow and directly under the photo
+   in every test); every later one is not displayed.
+   Append-only; delete this block to revert.
+   ============================================================ */
+.tac-evidence .pp-photo-caption ~ .pp-photo-caption,
+.tac-evidence > .pp-photo-caption ~ .pp-photo-caption,
+.tac-evidence figure ~ .pp-photo-caption,
+.tac-evidence-row ~ .pp-photo-caption,
+.tac-evidence .tac-evidence-row .pp-photo-caption ~ .pp-photo-caption,
+.tac-evidence .pp-photo-caption:not(:first-of-type):not(:only-of-type){
+  display:none !important;
+}
+/* Any caption element that appears in the evidence block
+   AFTER the evidence row has closed is by construction
+   not the template's in-figure caption: */
+.tac-evidence + .pp-photo-caption,
+.tac-case-detail .pp-photo-caption.pp-photo-caption-late{
+  display:none !important;
+}
+/* === END ITEM 63b - ONLY THE FIRST CAPTION SHOWS === */
+
+/* ============================================================
+   ITEM 63c - PHOTO VIEWER INSIDE THE APP: KEEP IT VISIBLE
+   (2026-11-08)
+   Lead for the in-app blank viewer (six live tests): the
+   viewer's image (.tac-lb-img in item18-photos.css) is
+   sized by viewport units - max-width:92vw,
+   max-height:84vh - and carries no width/height of its
+   own. Inside the app the room frame is stretched to the
+   page's full reported height, so vh units resolve
+   against a viewport thousands of pixels tall: 84vh
+   never binds, the image renders at natural size and
+   overflows the phone's visible area, and the Close
+   button (top:6px of that same giant fixed overlay) sits
+   far above the visible screen. On the website the
+   viewport is the real screen, so the viewer works.
+   These rules apply ONLY when the room is framed in the
+   app (frames carry html.pp-appmode): the overlay is
+   capped to the frame's real content box and the image
+   to percentage sizes, which resolve against the overlay
+   itself, not the giant viewport. The JS half in ITEM 63
+   adds an inline ceiling measured from the visible
+   height the room already computes for the app shell.
+   Append-only; delete this block to revert.
+   ============================================================ */
+html.pp-appmode .tac-lightbox{
+  position:absolute !important;
+  inset:0 !important;
+  height:100% !important;
+  max-height:100% !important;
+}
+html.pp-appmode .tac-lb-img{
+  max-width:92% !important;
+  max-height:84% !important;
+  width:auto !important;
+  height:auto !important;
+  object-fit:contain !important;
+}
+html.pp-appmode .tac-lb-close{
+  position:absolute !important;
+  top:6px !important;
+  right:10px !important;
+  z-index:5 !important;
+}
+/* === END ITEM 63c - VIEWER INSIDE THE APP === */
+
+/* ============================================================
+   ITEM 63d - IN-APP VIEWER, REVISED (2026-11-08)
+   ITEM 63c's rules were correctly written but never
+   fired in the app: they are scoped to html.pp-appmode,
+   and the app's marker was not present on framed room
+   pages (the room's own height reporting works without
+   it, so nothing else exposed the gap). ITEM 63 in
+   pp-fixes.js now adds the marker to the framed document
+   itself whenever the page is framed. These rules repeat
+   63c's caps under the same scope (kept together so the
+   pair is easy to reason about) and add the overlay cap:
+   absolute positioning lets the JS half place the
+   overlay at the room's scroll offset with the measured
+   visible height, so it covers the member's screenful
+   instead of the whole stretched frame.
+   Append-only; delete this block (and 63c) to revert.
+   ============================================================ */
+html.pp-appmode .tac-lightbox{
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+}
+html.pp-appmode .tac-lb-img{
+  max-width:92% !important;
+  max-height:84% !important;
+  width:auto !important;
+  height:auto !important;
+  object-fit:contain !important;
+}
+html.pp-appmode .tac-lb-close{
+  position:absolute !important;
+  top:6px !important;
+  right:10px !important;
+  z-index:5 !important;
+}
+/* === END ITEM 63d - IN-APP VIEWER, REVISED === */
+
+/* ============================================================
+   ITEM 63e - FRAMED PHOTO TAP (2026-11-08)
+   Companion note only: when the room is framed in the
+   app, ITEM 63 in pp-fixes.js opens a tapped photo's
+   full file in a new tab instead of the in-page viewer
+   (whose viewport-unit sizing overflows the stretched
+   frame). No styles needed; the marker class below just
+   keeps the tap cursor honest on framed pages.
+   Append-only; delete this block to revert.
+   ============================================================ */
+html.pp-appmode .tac-thumb{ cursor:pointer; }
+/* === END ITEM 63e - FRAMED PHOTO TAP === */
+
+/* ============================================================
+   ITEM 66 - APP BOTTOM BAR ON THE ROOM'S OWN PAGE (2026-11-17)
+   Companion to ITEM 66 in pp-fixes.js: when the room is open
+   as its own page in the app (html.pp-topapp), it carries the
+   app's floating black dock, so the member moves between
+   sections exactly as inside the app. The room's own footer
+   and mobile bottom nav stand down, the chat button lifts
+   above the dock, and the body gets bottom room so the dock
+   never covers the last case. Append-only; delete to revert.
+   ============================================================ */
+html.pp-topapp body{padding-bottom:104px !important;}
+html.pp-topapp .site-footer, html.pp-topapp .pp-site-footer{display:none !important;}
+html.pp-topapp .mobile-bottom-nav{display:none !important;}
+html.pp-topapp .tac-mobile-chat-fab{bottom:104px !important;}
+.pp-appbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99990;display:flex;gap:2px;background:#0e0e11;border-radius:24px;padding:8px 12px;box-shadow:0 12px 32px rgba(5,10,20,.45);width:max-content;max-width:calc(100% - 20px);box-sizing:border-box;}
+.pp-appbar a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px;padding:4px 4px 2px;color:#9aa3af;text-decoration:none;font-family:'Archivo',Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;-webkit-tap-highlight-color:transparent;}
+.pp-appbar a svg{width:24px;height:24px;display:block;}
+.pp-appbar a.on{color:#ffffff;}
+.pp-appbar a.on span{border-bottom:3px solid #d0122c;padding-bottom:2px;}
+
+/* ITEM 67 (2026-11-17): the "Last updated" stamp readable on the navy
+   case head at EVERY width — lane1-mobile.css paints it dark red
+   (#a02c1e) and the bright overrides only covered phone widths and
+   the in-app look, so wider screens got dark red on navy. */
+.tac-root .pp-case-updated { color: #c3cedf !important; }
+
+/* ============================================================
+   === TRENDING DETAILS — TEXT-ONLY CARDS (2026-12-13) ===
+   Owner's approved design (2026-12-13): the TRENDING boxes lose
+   the photo. Each case becomes its own clearly separated card:
+   line 1 — the #rank / NEW UPDATE badges + the full case name;
+   line 2 — ONE description line from the case's own summary;
+   line 3 — "Dec 4, 2026 · location" on the left, the stage
+   badge + today's views on the right. Skin per the owner's
+   mock: panel #152539, 1px line #2b425f, 12px radius, a clear
+   10px gap between cards. Markup: views/home.php trending
+   block (tac-trend__head / __desc / __foot / __when are new;
+   the photo element is gone, so every __photo rule elsewhere
+   is inert). Append-only; delete this block to revert.
+   ============================================================ */
+.tac-root.tac-home-split .tac-trend__row{
+  display:flex !important;flex-direction:column !important;gap:10px !important;
+}
+.tac-root.tac-home-split .tac-trend__box{
+  display:flex !important;flex-direction:column !important;align-items:stretch !important;
+  flex:none !important;width:auto !important;height:auto !important;
+  background:#152539 !important;border:1px solid #2b425f !important;
+  border-radius:12px !important;box-shadow:none !important;
+  padding:11px 12px !important;overflow:hidden !important;
+  position:static !important;text-decoration:none !important;
+}
+.tac-root.tac-home-split .tac-trend__head{
+  display:flex;align-items:flex-start;gap:7px;
+}
+.tac-root.tac-home-split .tac-trend__rank{
+  position:static !important;flex:none;margin-top:1px;
+  background:#d92323;color:#fff;
+  font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif;
+  font-size:11px;font-weight:800;line-height:1.5;
+  padding:1px 6px;border-radius:4px;
+}
+.tac-root.tac-home-split .tac-trend__new{
+  position:static !important;flex:none;margin-top:1px;white-space:nowrap;
+  background:#d92323;color:#fff;
+  font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif;
+  font-size:10.5px;font-weight:800;letter-spacing:.4px;line-height:1.5;
+  padding:2px 6px;border-radius:4px;
+}
+.tac-root.tac-home-split .tac-trend__name{
+  flex:1 1 auto;min-width:0;
+  color:#f2f6fc !important;
+  font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+  font-size:14.5px !important;font-weight:700 !important;line-height:1.3 !important;
+  padding:0 !important;display:block !important;overflow:visible !important;
+}
+.tac-root.tac-home-split .tac-trend__desc{
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  color:#c3d2e6;font-size:12.5px;line-height:1.4;margin-top:4px;
+}
+.tac-root.tac-home-split .tac-trend__foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;
+}
+.tac-root.tac-home-split .tac-trend__when{
+  color:#93a9c6;font-size:11.5px;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tac-root.tac-home-split .tac-trend__meta{
+  position:static !important;margin:0 !important;padding:0 !important;
+  display:flex;align-items:center;gap:4px;white-space:nowrap;flex:none;
+  color:#a7b6cf !important;overflow:visible !important;
+}
+.tac-root.tac-home-split .tac-trend__views{color:#93a9c6 !important;font-size:11.5px;}
+@media (min-width:992px){
+  .tac-root.tac-home-split .tac-trend__name{font-size:15px !important;}
+  .tac-root.tac-home-split .tac-trend__desc{font-size:13px;}
+}
+/* In the app (ITEM 59's flat photo rows stand down for the
+   trending strip only — the case rows below keep their form). */
+html.pp-appmode .tac-root.tac-home-split .tac-trend__row{
+  display:flex !important;flex-direction:column !important;gap:10px !important;
+}
+html.pp-appmode .tac-root.tac-home-split .tac-trend__box{
+  display:flex !important;flex-direction:column !important;align-items:stretch !important;
+  position:static !important;height:auto !important;padding:11px 12px !important;gap:0 !important;
+  background:#152539 !important;border:1px solid #2b425f !important;
+  border-radius:12px !important;box-shadow:none !important;overflow:hidden !important;
+}
+html.pp-appmode .tac-root.tac-home-split .tac-trend__name{
+  flex:1 1 auto !important;min-width:0 !important;color:#f2f6fc !important;
+  font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif !important;
+  font-size:14.5px !important;font-weight:700 !important;line-height:1.3 !important;
+  padding:0 !important;display:block !important;overflow:visible !important;
+  -webkit-line-clamp:unset !important;
+}
+html.pp-appmode .tac-root.tac-home-split .tac-trend__meta{
+  position:static !important;margin:0 !important;padding:0 !important;
+  color:#a7b6cf !important;
+}
+/* === END TRENDING DETAILS — TEXT-ONLY CARDS === */
+
+/* ============================================================
+   ITEM 75 - CASE PAGE PHONE/APPMODE LAYOUT REPAIRS (2026-12-15)
+   Owner's screenshots (2026-12-15): the Date / Location / Stage
+   facts box is squeezed in the app view - label and value crowd
+   onto one line and long values run off the edge. The Related
+   Cases cards at the foot of a case page also spill their
+   badges and text past the card's right edge at phone width.
+   (1) Facts strip: in app mode, and on small screens generally,
+   each fact stacks - label on its own line, value under it,
+   left-aligned, full width, wrapping freely.
+   (2) Related Cases cards: the same proven phone arrangement
+   as the home case list - row link, 104px thumb, body flexes
+   with min-width:0, badges wrap, card clips its content.
+   (3) The follow-case note keeps a readable colour on the dark
+   case head in app mode.
+   Append-only; delete this block to revert.
+   ============================================================ */
+html.pp-appmode .facts-strip > div{
+  display:block !important;padding:9px 0 !important;
+}
+html.pp-appmode .facts-strip dt{padding-top:0 !important;margin:0 0 2px !important;}
+html.pp-appmode .facts-strip dd{text-align:left !important;overflow-wrap:break-word !important;}
+@media (max-width: 560px){
+  .tac-root .facts-strip{display:block !important;}
+  .tac-root .facts-strip > div{border-right:0 !important;border-bottom:1px solid var(--tac-line);}
+  .tac-root .facts-strip > div:last-child{border-bottom:0;}
+  .tac-root .facts-strip dd{overflow-wrap:break-word !important;}
+}
+@media (max-width: 991px){
+  .tac-root .pp-more-cases .case-box{overflow:hidden !important;}
+  .tac-root .pp-more-cases .case-box-link{
+    display:flex !important;flex-direction:row !important;align-items:stretch !important;
+    gap:12px !important;padding:10px !important;
+  }
+  .tac-root .pp-more-cases .pp-case-thumb{
+    width:104px !important;max-width:104px !important;flex:0 0 104px !important;
+    height:auto !important;min-height:104px !important;aspect-ratio:auto !important;
+    object-fit:cover !important;border-radius:12px !important;
+  }
+  .tac-root .pp-more-cases .case-box-body{
+    flex:1 1 auto !important;min-width:0 !important;padding:2px 0 !important;
+    display:flex !important;flex-direction:column !important;
+  }
+  .tac-root .pp-more-cases .case-box-top-badges{flex-wrap:wrap !important;gap:4px !important;}
+  .tac-root .pp-more-cases .pp-case-thumb--none::after{font-size:8px !important;letter-spacing:.14em !important;text-align:center !important;}
+  .tac-root .pp-more-cases .case-box-title{overflow-wrap:break-word !important;}
+}
+html.pp-appmode .follow-note{color:#c3cedf !important;}
+/* === END ITEM 75 - CASE PAGE PHONE/APPMODE LAYOUT REPAIRS === */
