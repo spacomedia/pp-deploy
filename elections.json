@@ -1,0 +1,207 @@
+{
+ "next_big": {
+  "candidates": "Pedro Colón has declared. Megan Thomas is reported to be entering as the conservative candidate but had not formally announced as of Dec 16, 2026. Filing closes Jan 5, 2027; a Feb 16 primary happens only if more than two candidates qualify.",
+  "date": "2027-04-06",
+  "id": "wi-supreme-2027",
+  "office": "Justice of the Supreme Court, 10-year term",
+  "place": "Wisconsin",
+  "status": "upcoming",
+  "title": "Wisconsin Supreme Court election",
+  "weekday": "Tuesday",
+  "why": "The open seat of retiring Justice Annette Ziegler. Wisconsin is a presidential swing state, and this court decides its election and redistricting fights. It is the soonest statewide election that matters nationally — no federal special election is scheduled."
+ },
+ "next_election": {
+  "balance": {
+   "d": 17,
+   "label": "Mississippi Senate today",
+   "note": "This race fills the one vacancy. It won't change which party controls the chamber.",
+   "r": 34,
+   "vacant": 1
+  },
+  "candidates": "Johnny DuPree, a sitting state senator and former Hattiesburg mayor, is the best-known name. Also running: Kenneth Keyes, Tiffany Anne Lindsey, Daryl McKines Jr., Bruce D. Pilgrim and Nellie “Cookie” Satcher. No party labels appear on the ballot.",
+  "date": "2026-12-22",
+  "facts": [
+   [
+    "6",
+    "candidates"
+   ],
+   [
+    "7 a.m.–7 p.m.",
+    "polls open"
+   ],
+   [
+    "Jan 19",
+    "runoff if nobody wins a majority"
+   ]
+  ],
+  "id": "ms-sd34-2026",
+  "place": "Mississippi · Jasper County and parts of Jones and Forrest counties",
+  "status": "upcoming",
+  "title": "Mississippi State Senate District 34",
+  "type": "SPECIAL ELECTION",
+  "weekday": "Tuesday",
+  "why": "Voters fill the seat Juan Barnett retired from on August 31. Six candidates run on one nonpartisan ballot, and the winner serves the final year of the term."
+ },
+ "note": "One file drives the page. Owner's rules (Dec 18, 2026): 'We start from today old ones are not invited even day old' and 'Who won will already go out after 7 days.' Who Won only ever accepts elections dated on or after who_won_start_date (2026-12-18), and the page filter also drops each result 7 days after its election (Toronto time), hiding the section entirely when nothing qualifies. Pre-start results were removed from this file, not just hidden. The hero is the soonest real election, special elections included; next_big is the next statewide election that matters nationally. No polls, no projections: a winner enters only after verification from the state election office plus a major race call.",
+ "upcoming": [
+  {
+   "date": "2026-12-22",
+   "detail": "Six candidates, one nonpartisan ballot. A runoff follows on Jan 19 if nobody takes a majority.",
+   "place": "Mississippi",
+   "status": "upcoming",
+   "title": "Mississippi State Senate District 34",
+   "type": "SPECIAL",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-01-09",
+   "detail": "The special general election for the seat Larry Selders held.",
+   "place": "Louisiana · East Baton Rouge",
+   "status": "upcoming",
+   "title": "Louisiana State Senate District 14",
+   "type": "SPECIAL",
+   "weekday": "Saturday"
+  },
+  {
+   "date": "2027-01-26",
+   "detail": "Florida fills the Miami-Dade seat Bryan Ávila left; South Carolina picks nominees for Mike Reichenbach's seat. Both generals land April 6.",
+   "place": "Florida · South Carolina",
+   "status": "upcoming",
+   "title": "Florida State Senate 39 and South Carolina State Senate 31",
+   "type": "SPECIAL PRIMARY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-02-02",
+   "detail": "Nominees for Billy Garrett's seat, with a primary runoff on Feb 16 if needed.",
+   "place": "South Carolina",
+   "status": "upcoming",
+   "title": "South Carolina State Senate District 10",
+   "type": "SPECIAL PRIMARY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-02-06",
+   "detail": "St. Tammany and St. Bernard seats. Filing closed Jan 7; the generals are March 13.",
+   "place": "Louisiana",
+   "status": "upcoming",
+   "title": "Louisiana State House Districts 77 and 103",
+   "type": "SPECIAL PRIMARY",
+   "weekday": "Saturday"
+  },
+  {
+   "date": "2027-02-16",
+   "detail": "Only if more than two Supreme Court candidates qualify. Candidates not yet set — filing closes Jan 5.",
+   "place": "Wisconsin",
+   "status": "upcoming",
+   "title": "Wisconsin spring primary",
+   "type": "PRIMARY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-02-23",
+   "detail": "Chicago votes, with a runoff on April 6 if a race needs one.",
+   "place": "Illinois · Chicago",
+   "status": "upcoming",
+   "title": "Chicago municipal election",
+   "type": "CITY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-03-09",
+   "detail": "Anne Carney's seat, after the Legislature elected her attorney general. Nominations were due Jan 8.",
+   "place": "Maine · South Portland, Cape Elizabeth, part of Scarborough",
+   "status": "upcoming",
+   "title": "Maine State Senate District 29",
+   "type": "SPECIAL",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-03-13",
+   "detail": "The special generals that finish the February primaries.",
+   "place": "Louisiana",
+   "status": "upcoming",
+   "title": "Louisiana State House Districts 77 and 103",
+   "type": "SPECIAL",
+   "weekday": "Saturday"
+  },
+  {
+   "date": "2027-04-06",
+   "detail": "Open seat, Annette Ziegler retiring. Pedro Colón declared; full ballot not yet set. Florida and South Carolina specials finish the same day.",
+   "place": "Wisconsin",
+   "status": "upcoming",
+   "title": "Wisconsin Supreme Court",
+   "type": "GENERAL",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-05-18",
+   "detail": "Governor and statewide offices. Andy Beshear is term-limited, so the governor's seat is open.",
+   "place": "Kentucky",
+   "status": "upcoming",
+   "title": "Kentucky primaries",
+   "type": "PRIMARY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-08-03",
+   "detail": "Governor, statewide offices and the Legislature. Tate Reeves is term-limited.",
+   "place": "Mississippi",
+   "status": "upcoming",
+   "title": "Mississippi primaries",
+   "type": "PRIMARY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-08-10",
+   "detail": "For the Senate seat Amy Klobuchar leaves to become governor. Candidates not yet set.",
+   "place": "Minnesota",
+   "status": "upcoming",
+   "title": "Minnesota U.S. Senate special primary",
+   "type": "SPECIAL PRIMARY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-10-09",
+   "detail": "All candidates on one ballot; a majority wins outright. Jeff Landry can run again.",
+   "place": "Louisiana",
+   "status": "upcoming",
+   "title": "Louisiana governor — all-candidate primary",
+   "type": "PRIMARY",
+   "weekday": "Saturday"
+  },
+  {
+   "big": true,
+   "date": "2027-11-02",
+   "detail": "Kentucky and Mississippi elect governors, Minnesota fills its U.S. Senate seat, and Virginia and New Jersey elect their legislatures.",
+   "place": "Kentucky · Mississippi · Minnesota · Virginia · New Jersey",
+   "status": "upcoming",
+   "title": "Election Day 2027 — the next big one",
+   "type": "ELECTION DAY",
+   "weekday": "Tuesday"
+  },
+  {
+   "date": "2027-11-20",
+   "detail": "Top two, if nobody won a majority in October.",
+   "place": "Louisiana",
+   "status": "upcoming",
+   "title": "Louisiana runoff, if needed",
+   "type": "RUNOFF",
+   "weekday": "Saturday"
+  },
+  {
+   "big": true,
+   "date": "2028-11-07",
+   "detail": "President, all 435 House seats, and a third of the Senate, including Tennessee's special. Primary dates and candidates not yet set.",
+   "place": "United States",
+   "status": "upcoming",
+   "title": "Presidential election",
+   "type": "ELECTION DAY",
+   "weekday": "Tuesday"
+  }
+ ],
+ "updated": "2026-12-18",
+ "who_won": [],
+ "who_won_show_days": 7,
+ "who_won_start_date": "2026-12-18"
+}
