@@ -36,7 +36,7 @@ $src = (string) file_get_contents($f);
  * literal link to /questions/. Anchored to the link, so the comments,
  * questions.json and the footer sentence can't match. */
 $patterns = [
-    'constant-built' => "#(QS_BASE_URL\\s*\\.\\s*'/\\\\\">)Questions(</a>)#",
+    'constant-built' => "#(QS_BASE_URL\\s*\\.\\s*'/\\\\?\">)Questions(</a>)#",
     'literal-link'   => '#(href=\\\\?"[^"]*?/questions/\\\\?">)Questions(</a>)#',
 ];
 $matches = []; $total = 0; $which = null;
