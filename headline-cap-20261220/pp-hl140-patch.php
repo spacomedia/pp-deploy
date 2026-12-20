@@ -40,7 +40,7 @@ $newInput = <<<'JSCODE'
 '<input name="content_html" required class="form-input" ' + (lineOver ? '' : 'maxlength="140" ') + 'placeholder="One very short line (140 characters max)" value="' + esc(plainLine) + '">' + '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:4px"><span style="font-size:.75rem;color:#c92a2a">' + (lineOver ? 'This older card is over the new 140-character limit and keeps displaying in full. Leave its line untouched to save other changes, or shorten it to 140 characters or fewer.' : '') + '</span><span id="hl140count" style="font-size:.78rem;font-weight:600;white-space:nowrap;color:' + (lineOver ? '#c92a2a' : '#64748b') + '">' + lineCount + ' / 140</span></div></div>'
 JSCODE;
 rep($js, trim($oldTextarea), trim($newInput), 'single-line field');
-$anchorSubmit = "document.getElementById('f').addEventListener('submit', function (e) {";
+$anchorSubmit = "document.getElementById('f').addEventListener('submit',";
 $counter = <<<'JSCODE'
 var lineInput = document.querySelector('[name=content_html]');
 function hlCount() { var n = [...lineInput.value.trim()].length; var c = document.getElementById('hl140count'); if (c) { c.textContent = n + ' / 140'; c.style.color = n > 140 ? '#c92a2a' : '#64748b'; } }
