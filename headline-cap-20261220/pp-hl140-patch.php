@@ -1,6 +1,5 @@
 <?php
 // One-time patcher 2026-12-20: 140-char cap on the line under the headline.
-// CLI only. Verifies original sizes, backs up, exact replacements only.
 if (php_sapi_name() !== 'cli') { http_response_code(404); exit; }
 $base = '/home/u335020501/domains/profilopolitics.com/public_html';
 $jsPath = $base . '/backend/public/assets/pp-headlines-admin.js';
@@ -33,7 +32,7 @@ var lineOver = lineCount > 140;
 JSCODE;
 rep($js, $anchorShell, $vars . "\n" . $anchorShell, 'plain line vars');
 rep($js, '<label class="form-label">What Happened (HTML / Text) *</label>', '<label class="form-label">One very short line under the headline (140 characters max) *</label>', 'label');
-rep($js, '<p class="pp-help">A few lines is enough. Plain text works, and so does the same HTML you use in articles.</p>', '<p class="pp-help">Photo, long headline, one very short line. One line only, 140 characters max. The headline stays long.</p>', 'helper');
+rep($js, '<p style="font-size:.78rem;color:#64748b;margin-bottom:6px">A few lines is enough. Plain text works, and so does the same HTML you use in articles.</p>', '<p style="font-size:.78rem;color:#64748b;margin-bottom:6px">Photo, long headline, one very short line. One line only, 140 characters max. The headline stays long.</p>', 'helper');
 $oldTextarea = <<<'JSCODE'
 '<textarea name="content_html" class="pp-in" rows="10" required placeholder="Write what happened here...">' + esc(r.content_html) + '</textarea></div>'
 JSCODE;
