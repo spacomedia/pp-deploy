@@ -14,7 +14,7 @@ plainLine = taEl.value.replace(/\s+/g, ' ').trim();
 var lineCount = [...plainLine].length;
 var lineOver = lineCount > 140;
 JSCODE;
-$oldBlock = $vars . "\n    d.innerHTML = shell(html);";
+$oldBlock = '    ' . $vars . "\n" . 'd.innerHTML = shell(html);';
 if (substr_count($js, $oldBlock) !== 1) fail('vars block count');
 $js = str_replace($oldBlock, '    d.innerHTML = shell(html);', $js);
 $when = "var when = r.published_at ? String(r.published_at).substring(0,16) : '';";
