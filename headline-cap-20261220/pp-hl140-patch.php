@@ -34,27 +34,27 @@ rep($js, $anchorShell, $vars . "\n" . $anchorShell, 'plain line vars');
 rep($js, '<label class="form-label">What Happened (HTML / Text) *</label>', '<label class="form-label">One very short line under the headline (140 characters max) *</label>', 'label');
 rep($js, '<p style="font-size:.78rem;color:#64748b;margin-bottom:6px">A few lines is enough. Plain text works, and so does the same HTML you use in articles.</p>', '<p style="font-size:.78rem;color:#64748b;margin-bottom:6px">Photo, long headline, one very short line. One line only, 140 characters max. The headline stays long.</p>', 'helper');
 $oldTextarea = <<<'JSCODE'
-'<textarea name="content_html" class="pp-in" rows="10" required placeholder="Write what happened here...">' + esc(r.content_html) + '</textarea></div>'
+'<textarea name="content_html" required class="form-textarea" style="height:320px;min-height:260px;font-family:monospace;font-size:.9rem" placeholder="Write what happened here...">'+esc(r.content_html)+'</textarea></div>'
 JSCODE;
 $newInput = <<<'JSCODE'
-'<input name="content_html" class="pp-in" required ' + (lineOver ? '' : 'maxlength="140" ') + 'placeholder="One very short line (140 characters max)" value="' + esc(plainLine) + '">' + '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:4px"><span style="font-size:.75rem;color:#c92a2a">' + (lineOver ? 'This older card is over the new 140-character limit and keeps displaying in full. Leave its line untouched to save other changes, or shorten it to 140 characters or fewer.' : '') + '</span><span id="hl140count" style="font-size:.78rem;font-weight:600;white-space:nowrap;color:' + (lineOver ? '#c92a2a' : '#64748b') + '">' + lineCount + ' / 140</span></div></div>'
+'<input name="content_html" required class="form-input" ' + (lineOver ? '' : 'maxlength="140" ') + 'placeholder="One very short line (140 characters max)" value="' + esc(plainLine) + '">' + '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:4px"><span style="font-size:.75rem;color:#c92a2a">' + (lineOver ? 'This older card is over the new 140-character limit and keeps displaying in full. Leave its line untouched to save other changes, or shorten it to 140 characters or fewer.' : '') + '</span><span id="hl140count" style="font-size:.78rem;font-weight:600;white-space:nowrap;color:' + (lineOver ? '#c92a2a' : '#64748b') + '">' + lineCount + ' / 140</span></div></div>'
 JSCODE;
 rep($js, trim($oldTextarea), trim($newInput), 'single-line field');
-$anchorSubmit = "document.getElementById('pp-form').addEventListener('submit', async function (e) {";
+$anchorSubmit = "document.getElementById('f').addEventListener('submit', function (e) {";
 $counter = <<<'JSCODE'
 var lineInput = document.querySelector('[name=content_html]');
 function hlCount() { var n = [...lineInput.value.trim()].length; var c = document.getElementById('hl140count'); if (c) { c.textContent = n + ' / 140'; c.style.color = n > 140 ? '#c92a2a' : '#64748b'; } }
 if (lineInput) { lineInput.addEventListener('input', hlCount); hlCount(); }
 JSCODE;
 rep($js, $anchorSubmit, $counter . "\n" . $anchorSubmit, 'counter listener');
-$anchorForm = "o.bring_to_top = !!(f.querySelector('[name=bring_to_top]') || {}).checked;";
+$anchorForm = 'o.bring_to_top = !!o.bring_to_top;';
 $validation = $anchorForm . "\n" . <<<'JSCODE'
 var lineText = String(o.content_html || '').trim();
 var lineLen = [...lineText].length;
 if (id && lineText === plainLine) { o.content_html = origHtml; }
 else if (lineLen > 140 || /[\r\n]/.test(lineText)) {
-msg.innerHTML = '<div class="pp-msg pp-err">The line under the headline must be one very short line of 140 characters or fewer (this one is ' + lineLen + ' characters). Nothing was saved.</div>';
-btn.disabled = false; btn.textContent = id ? 'Update Headline' : 'Publish Headline'; return;
+document.getElementById('msg').innerHTML = '<div class="alert alert-error">The line under the headline must be one very short line of 140 characters or fewer (this one is ' + lineLen + ' characters). Nothing was saved.</div>';
+b.disabled = false; b.textContent = id ? 'Update Headline' : 'Publish Headline'; return;
 } else { o.content_html = lineText; }
 JSCODE;
 rep($js, $anchorForm, $validation, 'submit validation');
