@@ -171,6 +171,12 @@ class AudioTtsService
         // the link text. The tempered pattern cannot cross a </p>, so only
         // the paragraph carrying the line is removed.
         $content = preg_replace('#<p[^>]*>(?:(?!</p>).)*First posted on Instagram(?:(?!</p>).)*</p>#is', ' ', $content);
+        // Drop the photo/video SLIDES carousel ENTIRELY (owner's rule,
+        // 2026-11-29: the narrator must never read slide captions — the
+        // figcaption text under carousel photos/videos is page furniture,
+        // not the story). The pp-slides block holds only <figure> children
+        // (no nested <div>), so the match ends at its own closing tag.
+        $content = preg_replace('#<div[^>]*class=["\'][^"\']*pp-slides[^"\']*["\'][^>]*>.*?</div>#is', ' ', $content);
 
         // Strip remaining HTML tags
         $cleanContent = strip_tags($content);
@@ -193,7 +199,7 @@ class AudioTtsService
         // promo heading and runs to the end of the body (Telegram promo
         // follows it). Everything from the earliest promo marker on is cut.
         $cutPos = null;
-        foreach (['ProfiloPolitics Member News', 'Join ProfiloPolitics on Telegram', 'Join us on Telegram'] as $promoMarker) {
+        foreach (['ProfiloPolitics Member News', 'Join ProfiloPolitics on Telegram', 'Join us on Telegram', 'share it and earn credit', 'Members choose the news they want', 'brings you the news that matters', 'for every update on this story'] as $promoMarker) {
             $promoPos = mb_strpos($cleanContent, $promoMarker);
             if ($promoPos !== false && ($cutPos === null || $promoPos < $cutPos)) {
                 $cutPos = $promoPos;
@@ -208,9 +214,20 @@ class AudioTtsService
             $cleanContent = trim($cleanContent);
         }
 
-        // Narration script = the article BODY only (owner's rule, 2026-11-01:
-        // the reader reads only the body of the text -- never the headline/title,
-        // never the excerpt/deck, never footer items or adverts).
+        // Narration script = the HEADLINE, then the article body, stopping
+        // where the post stops (owner's rule, 2026-11-29 — this replaces the
+        // 2026-11-01 body-only rule: "the audio should only read from
+        // headline and stop at where the post stop"). The headline is read
+        // first, then the cleaned body above — never the excerpt/deck,
+        // never slide captions, never footer items or adverts.
+        $titleText = html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $titleText = preg_replace('/\s+/', ' ', trim($titleText));
+        if ($titleText !== '') {
+            if (!preg_match('/[.!?]$/', $titleText)) {
+                $titleText .= '.';
+            }
+            return $titleText . ' ' . $cleanContent;
+        }
         return $cleanContent;
     }
 
