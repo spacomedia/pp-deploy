@@ -6,7 +6,6 @@ use App\Models\Article;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Thrown when a TTS provider reports that its free allowance / quota is
@@ -412,7 +411,7 @@ class AudioTtsService
 
                 // Storage move (owner, 2026-12-23): new recordings live in
                 // Cloudflare R2, not on this server's disk. Upload the
-                // MP3 to the s3 disk; on success the local MP3 is removed
+                // MP3 to R2; on success the local MP3 is removed
                 // (its .hash sidecar stays, so step 1b can find and verify
                 // the R2 copy) and the R2 URL is served. Any R2 failure
                 // falls back to the local file and URL exactly as before,
@@ -474,14 +473,14 @@ class AudioTtsService
     }
 
     /**
-     * Whether an object exists on the s3 disk (Cloudflare R2). Any
-     * storage error reads as "not there", so a storage problem can
-     * never break narration — the caller just remakes the recording.
+     * Whether an object exists in Cloudflare R2. Any storage error
+     * reads as "not there", so a storage problem can never break
+     * narration — the caller just remakes the recording.
      */
     protected static function r2Exists(string $key): bool
     {
         try {
-            return Storage::disk('s3')->exists($key);
+            return self::r2Request('HEAD', $key) === 200;
         } catch (\Throwable $e) {
             return false;
         }
@@ -495,15 +494,13 @@ class AudioTtsService
     protected static function pushAudioToR2(string $localPath): ?string
     {
         try {
-            $stream = fopen($localPath, 'rb');
-            if ($stream === false) {
+            $body = file_get_contents($localPath);
+            if ($body === false) {
                 return null;
             }
-            $ok = Storage::disk('s3')->put('audio/articles/' . basename($localPath), $stream);
-            if (is_resource($stream)) {
-                fclose($stream);
-            }
-            if (!$ok) {
+            $code = self::r2Request('PUT', 'audio/articles/' . basename($localPath), $body);
+            if ($code !== 200) {
+                Log::warning('R2 audio upload failed for ' . basename($localPath) . ': HTTP ' . $code);
                 return null;
             }
             return self::r2PublicUrl(basename($localPath));
@@ -511,6 +508,67 @@ class AudioTtsService
             Log::warning('R2 audio upload failed for ' . basename($localPath) . ': ' . $e->getMessage());
             return null;
         }
+    }
+
+    /**
+     * One signed request to the bucket's S3 endpoint (path style),
+     * AWS Signature V4. This talks to R2 directly because the backend
+     * has no flysystem-aws-s3-v3 package, so Laravel's s3 disk cannot
+     * run here. Credentials come from the AWS_* env values (the
+     * profilo-blog-audio-2 token: this bucket only). Returns the HTTP
+     * status code.
+     */
+    protected static function r2Request(string $method, string $key, ?string $body = null): int
+    {
+        $access = (string) env('AWS_ACCESS_KEY_ID', '');
+        $secret = (string) env('AWS_SECRET_ACCESS_KEY', '');
+        $endpoint = rtrim((string) env('AWS_ENDPOINT', ''), '/');
+        $bucket = trim((string) env('AWS_BUCKET', ''), '/');
+        $region = (string) env('AWS_DEFAULT_REGION', 'auto');
+        if ($access === '' || $secret === '' || $endpoint === '' || $bucket === '') {
+            return 0;
+        }
+        $host = (string) parse_url($endpoint, PHP_URL_HOST);
+        $uri = '/' . $bucket . '/' . $key;
+        $payloadHash = hash('sha256', $body ?? '');
+        $now = gmdate('Ymd\THis\Z');
+        $day = gmdate('Ymd');
+        $signedHeaders = 'host;x-amz-content-sha256;x-amz-date';
+        $canonical = $method . "\n" . $uri . "\n\n"
+            . 'host:' . $host . "\n"
+            . 'x-amz-content-sha256:' . $payloadHash . "\n"
+            . 'x-amz-date:' . $now . "\n\n"
+            . $signedHeaders . "\n" . $payloadHash;
+        $scope = $day . '/' . $region . '/s3/aws4_request';
+        $toSign = "AWS4-HMAC-SHA256\n" . $now . "\n" . $scope . "\n" . hash('sha256', $canonical);
+        $kDay = hash_hmac('sha256', $day, 'AWS4' . $secret, true);
+        $kRegion = hash_hmac('sha256', $region, $kDay, true);
+        $kService = hash_hmac('sha256', 's3', $kRegion, true);
+        $kSigning = hash_hmac('sha256', 'aws4_request', $kService, true);
+        $signature = hash_hmac('sha256', $toSign, $kSigning);
+        $headers = [
+            'Authorization: AWS4-HMAC-SHA256 Credential=' . $access . '/' . $scope . ', SignedHeaders=' . $signedHeaders . ', Signature=' . $signature,
+            'x-amz-date: ' . $now,
+            'x-amz-content-sha256: ' . $payloadHash,
+        ];
+        if ($method === 'PUT') {
+            $headers[] = 'Content-Type: audio/mpeg';
+        }
+        $ch = curl_init($endpoint . $uri);
+        curl_setopt_array($ch, [
+            CURLOPT_CUSTOMREQUEST => $method,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_NOBODY => $method === 'HEAD',
+            CURLOPT_TIMEOUT => 25,
+        ]);
+        if ($method === 'PUT') {
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $body ?? '');
+        }
+        curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        return $code;
     }
 
     /**
