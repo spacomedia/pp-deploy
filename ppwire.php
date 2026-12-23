@@ -6,7 +6,7 @@ if (!isset($_GET['t']) || !hash_equals($TOKEN, (string) $_GET['t'])) {
     exit('no');
 }
 header('Content-Type: application/json');
-$target = __DIR__ . '/backend/app/Services/AudioTtsService.php';
+$target = __DIR__ . '/../app/Services/AudioTtsService.php';
 $backup = $target . '.bak-r2-20261223';
 $BASE_MD5 = '948734f976716143df7a4094559bd3ff';
 $NEW_MD5 = '283d7cea6dd27f865259f262ea59da3d';
