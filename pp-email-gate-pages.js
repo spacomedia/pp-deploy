@@ -9,6 +9,13 @@
  * saved list (backend/storage/app/pp-subscribers/subscribers.jsonl).
  * Article pages are excluded: the article gate (pp-email-gate.js) rules
  * there. Admins (pp_admin=1) never see it. Client-side overlay only.
+ * ASK ONCE ONLY (owner order 2026-12-26): the first time the pop-up
+ * shows anywhere on the website, the browser is marked pp_gate_asked
+ * (localStorage + .profilopolitics.com cookie, same healing pattern as
+ * the subscribed mark, shared with the article gate). It never shows
+ * again for that browser — not on another page, not on a later visit —
+ * whether or not the person submitted. Submitting still sets the
+ * subscribed mark as before.
  */
 (function () {
   'use strict';
@@ -33,6 +40,17 @@
   function isSub() {
     if (ls(K_SUB) === '1') { if (!cookieSub()) markSub(); return true; }
     if (cookieSub()) { ls(K_SUB, '1'); return true; }
+    return false;
+  }
+  var K_ASKED = 'pp_gate_asked';
+  function cookieAsked() { return /(?:^|;\s*)pp_gate_asked=1(?:;|$)/.test(document.cookie || ''); }
+  function markAsked() {
+    ls(K_ASKED, '1');
+    try { document.cookie = 'pp_gate_asked=1; Domain=.profilopolitics.com; Path=/; Max-Age=157680000; SameSite=Lax; Secure'; } catch (e) {}
+  }
+  function isAsked() {
+    if (ls(K_ASKED) === '1') { if (!cookieAsked()) markAsked(); return true; }
+    if (cookieAsked()) { ls(K_ASKED, '1'); return true; }
     return false;
   }
   if (ls('pp_admin') === '1') return;
@@ -67,7 +85,7 @@
   }
 
   function show() {
-    if (shown || isSub()) return; shown = true;
+    if (shown || isSub() || isAsked()) return; shown = true; markAsked();
     var css = document.createElement('style');
     css.textContent =
       '.ppg-shade{position:fixed;inset:0;z-index:2147483000;background:rgba(5,10,25,.62);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}' +
@@ -124,6 +142,6 @@
   /* PAGES ARM — owner order 2026-12-26: after 1:30 on the page, the
    * email is demanded of anyone whose email we do not already have. */
   if (/^\/article\//i.test(location.pathname)) return; /* article gate rules there */
-  if (isSub() || ls('pp_admin') === '1') return;
-  setTimeout(function () { if (!isSub()) show(); }, 90000);
+  if (isSub() || isAsked() || ls('pp_admin') === '1') return;
+  setTimeout(function () { if (!isSub() && !isAsked()) show(); }, 90000);
 })();
