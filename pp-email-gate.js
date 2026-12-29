@@ -37,7 +37,7 @@
     shade.innerHTML =
       '<div class="ppg-card"><div class="ppg-kick">FREE TO READ</div>' +
       '<h2>You\'re reading ProfiloPolitics.</h2>' +
-      '<p>Enter your email to keep reading free and get the morning headlines first.</p>' +
+      '<p>Enter your email to keep reading free. We ask for your email so we can filter out spam — only real readers get in.</p>' +
       '<input class="ppg-input" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address">' +
       '<input class="ppg-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="ppg-err" role="alert"></div>' +
